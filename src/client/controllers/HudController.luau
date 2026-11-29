@@ -2,8 +2,10 @@
 -- Always-on HUD: wallet, map %, boost/weekend/friend chips, invite button, leaderboard, kill feed, button rail, playtime bar.
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
 local SocialService = game:GetService("SocialService")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local Config = require(Shared.Config)
@@ -19,6 +21,7 @@ local ArenaClient = require(script.Parent.ArenaClient)
 local TurfRenderer = require(script.Parent.TurfRenderer)
 local FeedbackController = require(script.Parent.FeedbackController)
 local MusicController = require(script.Parent.MusicController)
+local DashController = require(script.Parent.DashController)
 
 local S = {
 	coinsIcon = "economy_coin",
@@ -34,6 +37,8 @@ local S = {
 	speedIcon = "economy_energy",
 	speedLabel = "%dx",
 	skipIcon = "gameplay_skip",
+	dashIcon = "gameplay_speed",
+	dashCooldown = "%d",
 	kingMark = "K",
 	starterBadge = "!",
 	cutFeed = "%s cut %s",
@@ -920,6 +925,67 @@ local function buildPassButtons(gui: ScreenGui): (() -> ())
 	end
 end
 
+-- Dash: under the 2x Speed button. Dark shutter drains as the cooldown runs; tapping while cooling down
+-- offers the Fast Dash pass to non-owners.
+local function buildDash(gui: ScreenGui)
+	local minimap = gui:FindFirstChild("Minimap") :: Frame
+	local btn = UiKit.button({
+		color = theme.Pink,
+		parent = gui,
+		onClick = function()
+			if DashController.remaining() > 0 then
+				if ClientState.session.passes.fastDash ~= true then
+					PanelController.promptPass("fastDash")
+				end
+			else
+				DashController.dash()
+			end
+		end,
+	})
+	btn.Name = "Dash"
+	btn.AnchorPoint = Vector2.new(1, 0)
+	btn.ClipsDescendants = true
+	UiKit.icon(S.dashIcon, { Size = UDim2.fromScale(0.6, 0.6), Position = UDim2.fromScale(0.2, 0.08), parent = btn })
+	local key = UiKit.label({ Text = Config.Dash.Key, Size = UDim2.fromScale(0.5, 0.3), Position = UDim2.fromScale(0.25, 0.66), parent = btn })
+	local shutter = UiKit.frame({
+		BackgroundColor3 = INK,
+		BackgroundTransparency = 0.35,
+		AnchorPoint = Vector2.new(0, 1),
+		Position = UDim2.fromScale(0, 1),
+		Size = UDim2.fromScale(1, 0),
+		ZIndex = btn.ZIndex + 2,
+		parent = btn,
+	})
+	local count = UiKit.label({ Text = "", Size = UDim2.fromScale(0.8, 0.5), Position = UDim2.fromScale(0.1, 0.25), ZIndex = btn.ZIndex + 3, parent = btn })
+	local scale = Instance.new("UIScale")
+	scale.Parent = btn
+
+	local function place()
+		local side = minimap.AbsoluteSize.Y
+		local size = math.floor(side * INVITE_SIZE)
+		local small = math.floor(side * INVITE_SIZE * 0.75)
+		local left = -minimap.AbsoluteSize.X - INVITE_GAP
+		btn.Size = UDim2.fromOffset(small, small)
+		btn.Position = UDim2.new(minimap.Position.X.Scale, left - size - INVITE_GAP, minimap.Position.Y.Scale, -side + size + INVITE_GAP)
+	end
+	minimap:GetPropertyChangedSignal("AbsoluteSize"):Connect(place)
+	place()
+
+	local wasCooling = false
+	RunService.RenderStepped:Connect(function()
+		local left = DashController.remaining()
+		local cooling = left > 0
+		shutter.Size = UDim2.fromScale(1, if cooling then left / DashController.cooldown() else 0)
+		count.Text = if cooling then string.format(S.dashCooldown, math.ceil(left)) else ""
+		key.Visible = not cooling and not UserInputService.TouchEnabled
+		if wasCooling and not cooling then
+			scale.Scale = 1.3 -- ready pop
+			TweenService:Create(scale, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+		end
+		wasCooling = cooling
+	end)
+end
+
 local function buildPlaytime(gui: ScreenGui): (() -> ())
 return require(script.Parent.Parent.ui.PlaytimeRewards).build(gui)
 end
@@ -946,6 +1012,7 @@ function HudController.start()
 	buildMinimap(gui)
 	buildInvite(gui)
 	local updatePasses = buildPassButtons(gui)
+	buildDash(gui)
 	local updateDots = buildRail(gui)
 	local updatePlaytime = buildPlaytime(gui)
 

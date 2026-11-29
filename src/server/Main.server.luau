@@ -315,6 +315,9 @@ local handlers: { [string]: Handler } = {
 	Respawn = function(player: Player): (boolean, any)
 		return ArenaService.respawn(player)
 	end,
+	Dash = function(player: Player): (boolean, any)
+		return ArenaService.dash(player)
+	end,
 	DeclineSecondChance = function(player: Player): (boolean, any)
 		return ArenaService.declineSecondChance(player)
 	end,

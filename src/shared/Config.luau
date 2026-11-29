@@ -134,7 +134,7 @@ Config.Prices = {
 -- G4 monetization. Ids are 0 until the owner creates them on Roblox (T-LCH-01).
 Config.Ids = {
 	GroupId = 0,
-	Passes = { vip = 2089000422, doubleCoins = 2089708438, neonPack = 2087992464, skipMusic = 2088466350, doubleSpeed = 2088136357 },
+	Passes = { vip = 2089000422, doubleCoins = 2089708438, neonPack = 2087992464, skipMusic = 2088466350, doubleSpeed = 2088136357, fastDash = 0 },
 	Products = {
 		wheelSpin = 3732125306,
 		starterPack = 3732085887,
@@ -178,7 +178,11 @@ Config.Passes = {
 	neonPack = { Robux = 199 },
 	skipMusic = { Robux = 9 },
 	doubleSpeed = { Robux = 399, SpeedMultiplier = 2 }, -- owner decision 2 (2026-11-16): keep 2x, price as VIP
+	fastDash = { Robux = 149 }, -- dash cooldown Config.Dash.PassCooldown instead of Cooldown (price is a placeholder)
 }
+-- Dash (owner request 2026-11-29): server teleports the runner Cells forward along its facing; the sim walks the
+-- line, so the dash lays trail, closes loops and cuts like running. Seconds between dashes; Key = Enum.KeyCode name.
+Config.Dash = { Cells = 4, Cooldown = 60, PassCooldown = 10, Key = "Q", PadKey = "ButtonX" }
 -- Server-side pass ownership checks (UserOwnsGamePassAsync). After a purchase prompt finishes the
 -- server re-checks ownership up to Attempts times, RetrySeconds apart (the API can return a cached
 -- false right after a real purchase). At join, only errored checks retry, with doubling delays.

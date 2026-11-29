@@ -574,3 +574,11 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
 - Play-tested: PAPERIO, NEONRUSH, KINGME and BIGLOOP each granted their reward. A repeat PAPERIO was `already_used`. RELEASE still works. Output showed only the usual Studio DataStore and asset noise.
 - Saved to Roblox as place **version 13**.
 - **Not published:** the owner declined desktop control of Studio, so File > Publish to Roblox (Alt+P) is left for the owner. The live game will have the codes once that is done.
+
+## 2026-11-29 Dash ability + Fast Dash pass (owner request)
+- **What**: press Q (gamepad X, or the pink HUD button under 2x Speed) to dash `Config.Dash.Cells` = 4 cells forward. Cooldown 60 s; the new **Fast Dash** game pass makes it 10 s (`Config.Dash`).
+- **How**: server-authoritative. `ArenaService.dash` checks alive / not mid-teleport / cooldown (read at request time, so buying the pass mid-cooldown applies at once), then teleports from the runner's last accepted sim cell along its facing. The sim walks the line, so a dash lays trail, closes loops and cuts like running. The teleport uses the existing settle/exempt path, so it never trips the speed check.
+- **Effect** (`FeedbackController.onDash`, every client sees it): neon afterimages of the runner along the path in their colour, glowing floor streak, shockwave rings at both ends; own dash adds FOV punch, small shake and a whoosh. Low detail: 2 ghosts, one ring.
+- **HUD**: dark shutter drains over the cooldown with a seconds counter, pops when ready; tapping during cooldown offers Fast Dash to non-owners. Shop Passes tab has a Fast Dash card.
+- **Verified**: check.mjs, xref, headless 18/18 (new `q_dash`: moves 4 cells, no kick, second dash refused "cooldown", Fast Dash dash allowed after 10 s), build_place. **Not seen in Studio** (effect and HUD look unchecked).
+- **Owner TODO**: create the Fast Dash game pass on Roblox and put its id in `Config.Ids.Passes.fastDash` (0 now: card shows, purchase prompt does nothing). Price 149 R$ is a placeholder in `Config.Passes.fastDash`.

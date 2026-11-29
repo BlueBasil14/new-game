@@ -108,13 +108,14 @@ local S = {
 	boostSub = "%d min",
 	starterName = "Starter Pack",
 	starterSub = "%s gems + skin",
-	passNames = { vip = "VIP", doubleCoins = "2x Coins", neonPack = "Neon Pack", skipMusic = "Skip Music", doubleSpeed = "2x Speed" },
+	passNames = { vip = "VIP", doubleCoins = "2x Coins", neonPack = "Neon Pack", skipMusic = "Skip Music", doubleSpeed = "2x Speed", fastDash = "Fast Dash" },
 	passDescs = {
 		vip = "Gold name tag, VIP skin and trail, bonus coins",
 		doubleCoins = "Double coins forever",
 		neonPack = "5 neon skins and a neon trail",
 		skipMusic = "Skip any song you don't like",
 		doubleSpeed = "Run %dx faster, forever",
+		fastDash = "Dash every %ds instead of %ds",
 	},
 
 	dailyDay = "Day %d",
@@ -240,13 +241,14 @@ local RARITY_HEX: { [string]: string } = {
 }
 
 local GEM_PRODUCTS = { "gemsS", "gemsM", "gemsL", "gemsXL" }
-local PASS_ORDER = { "vip", "doubleCoins", "neonPack", "skipMusic", "doubleSpeed" }
+local PASS_ORDER = { "vip", "doubleCoins", "neonPack", "skipMusic", "doubleSpeed", "fastDash" }
 local PASS_ICONS: { [string]: string } = {
 	vip = "economy_crown",
 	doubleCoins = "economy_coin_stack",
 	neonPack = "gameplay_cosmetics",
 	skipMusic = "gameplay_skip",
 	doubleSpeed = "economy_energy",
+	fastDash = "gameplay_speed",
 }
 local PASS_COLORS: { [string]: Color3 } = {
 	vip = UiKit.theme.Yellow,
@@ -254,6 +256,7 @@ local PASS_COLORS: { [string]: Color3 } = {
 	neonPack = UiKit.theme.Pink,
 	skipMusic = UiKit.theme.Gem,
 	doubleSpeed = UiKit.theme.Yellow,
+	fastDash = UiKit.theme.Pink,
 }
 local TIER_ORDER = { "legendary", "rare", "common", "crown", "exclusive" }
 local LEGENDARY_EDGE = "#F08A1C"
@@ -1267,6 +1270,8 @@ local function buildShop(): PanelEntry
 		local desc = S.passDescs[key]
 		if key == "doubleSpeed" then
 			desc = string.format(desc, Config.Passes.doubleSpeed.SpeedMultiplier)
+		elseif key == "fastDash" then
+			desc = string.format(desc, Config.Dash.PassCooldown, Config.Dash.Cooldown)
 		end
 		return {
 			key = "pass_" .. key,

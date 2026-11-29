@@ -22,6 +22,7 @@ export type ArenaEvent =
 	| { kind: "cut", killer: number, victim: number, victimCells: number, victimWasKing: boolean }
 	| { kind: "king", id: number } -- id 0 = nobody
 	| { kind: "fullMap", id: number }
+	| { kind: "dash", id: number, x0: number, y0: number, x1: number, y1: number } -- from ArenaService, not the sim
 
 -- One entry per runner whose trail changed in a replication batch.
 export type TrailDelta = { id: number, clear: boolean, append: { number } } -- append = cell indices in order

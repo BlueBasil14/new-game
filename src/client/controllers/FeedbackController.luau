@@ -902,6 +902,7 @@ local function removeCrown()
 end
 
 local ragdollPop: (id: number) -> () -- defined below, next to headOf
+local onDash: (ev: any) -> () -- defined below, next to headOf
 
 local function onEvent(ev: Types.ArenaEvent)
 	local arena = ClientState.arena
@@ -941,6 +942,8 @@ local function onEvent(ev: Types.ArenaEvent)
 		-- Announced by the server's Toast remote (ArenaService.onFullMap); a second toast here duplicated it.
 	elseif ev.kind == "spawn" then
 		onSpawn(ev.runner)
+	elseif ev.kind == "dash" then
+		onDash(ev)
 	elseif ev.kind == "despawn" then
 		local sh = shields[ev.id]
 		if sh then
@@ -992,6 +995,108 @@ local function headOf(id: number): BasePart?
 		return head
 	end
 	return nil
+end
+
+-- Dash: neon afterimages of the runner along the path, a glowing floor streak and a shockwave ring at both
+-- ends, all in the runner's colour. Plus FOV punch and whoosh for our own dash. Client only, nothing collides.
+local DASH_GHOSTS = 5
+local DASH_FADE = 0.45
+local DASH_RING = 14 -- studs, final ring diameter
+
+local function fxPart(cf: CFrame, size: Vector3, color: Color3, transparency: number, life: number): BasePart
+	local p = Instance.new("Part")
+	p.Anchored, p.CanCollide, p.CanTouch, p.CanQuery, p.CastShadow = true, false, false, false, false
+	p.Material = Enum.Material.Neon
+	p.Color = color
+	p.Transparency = transparency
+	p.Size = size
+	p.CFrame = cf
+	p.Parent = effectsFolder
+	Debris:AddItem(p, life + 0.1)
+	return p
+end
+
+local function dashRing(pos: Vector3, color: Color3)
+	local ring = fxPart(CFrame.new(pos) * CFrame.Angles(0, 0, math.pi / 2), Vector3.new(0.2, 2, 2), color, 0.1, DASH_FADE)
+	ring.Shape = Enum.PartType.Cylinder
+	TweenService:Create(ring, TweenInfo.new(DASH_FADE, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		Size = Vector3.new(0.2, DASH_RING, DASH_RING),
+		Transparency = 1,
+	}):Play()
+end
+
+function onDash(ev: any)
+	local from, to = cellWorld(ev.x0, ev.y0, 0.15), cellWorld(ev.x1, ev.y1, 0.15)
+	if not from or not to then
+		return
+	end
+	local delta = to - from
+	if delta.Magnitude < 0.5 then
+		return
+	end
+	local dir = delta.Unit
+	local color = TurfRenderer.colorOf(ev.id)
+	local fade = TweenInfo.new(DASH_FADE, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local low = lowDetail()
+
+	-- floor streak: a flat neon bar from start to end that thins and fades
+	local mid = (from + to) / 2
+	local streak = fxPart(CFrame.lookAt(mid, mid + dir), Vector3.new(2.5, 0.2, delta.Magnitude), color, 0.15, DASH_FADE)
+	TweenService:Create(streak, fade, { Size = Vector3.new(0.2, 0.2, delta.Magnitude), Transparency = 1 }):Play()
+	dashRing(from, color)
+	if not low then
+		dashRing(to, color)
+	end
+
+	-- afterimages: neon copies of the runner's body parts, oldest (start) most faded
+	local head = headOf(ev.id)
+	local model = head and head.Parent
+	local root = model and model:FindFirstChild("HumanoidRootPart")
+	if model and root and root:IsA("BasePart") then
+		local rootY = root.Position.Y
+		local ghosts = if low then 2 else DASH_GHOSTS
+		local parts: { BasePart } = {}
+		for _, d in model:GetDescendants() do
+			if d:IsA("BasePart") and d ~= root and d.Transparency < 1 then
+				table.insert(parts, d)
+			end
+		end
+		for g = 0, ghosts - 1 do
+			local t = g / ghosts
+			local pt = from:Lerp(to, t)
+			local base = CFrame.lookAt(Vector3.new(pt.X, rootY, pt.Z), Vector3.new(pt.X + dir.X, rootY, pt.Z + dir.Z))
+			local start = 0.75 - 0.4 * t -- later ghosts are brighter
+			for _, src in parts do
+				local cf = base * root.CFrame:ToObjectSpace(src.CFrame)
+				-- Clone keeps the mesh shape; a non-archivable part falls back to a neon block.
+				local ok, copy = pcall(src.Clone, src)
+				local p: BasePart
+				if ok and copy then
+					p = copy :: BasePart
+					p:ClearAllChildren()
+					p.Anchored, p.CanCollide, p.CanTouch, p.CanQuery, p.CastShadow = true, false, false, false, false
+					p.Material = Enum.Material.Neon
+					p.Color = color
+					p.Transparency = start
+					p.CFrame = cf
+					if p:IsA("MeshPart") then
+						p.TextureID = ""
+					end
+					p.Parent = effectsFolder
+					Debris:AddItem(p, DASH_FADE + 0.1)
+				else
+					p = fxPart(cf, src.Size, color, start, DASH_FADE)
+				end
+				TweenService:Create(p, fade, { Transparency = 1 }):Play()
+			end
+		end
+	end
+
+	if ev.id == ClientState.arena.myId then
+		CameraController.punch(PUNCH_FOV)
+		CameraController.shake(0.3, 0.2)
+		FeedbackController.play("respawnWhoosh", 1.3)
+	end
 end
 
 -- G6 eliminated (GAP-19): a local copy of the victim pops apart and fades. Cosmetic and client only;

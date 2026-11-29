@@ -40,6 +40,7 @@ Remotes.Requests = {
 	RedeemCode = "RedeemCode", -- (code: string)
 	Rebirth = "Rebirth", -- ()
 	Respawn = "Respawn", -- ()
+	Dash = "Dash", -- () -> { at: number (server time of the dash) }; fails "cooldown" | "not_alive" | "busy"
 	SetSetting = "SetSetting", -- (key: string, value: boolean)
 	TutorialDone = "TutorialDone", -- ()
 	StarterOfferSeen = "StarterOfferSeen", -- ()

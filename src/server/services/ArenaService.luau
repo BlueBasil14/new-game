@@ -62,6 +62,7 @@ type PState = {
 	autoRespawn: boolean, -- cut without a Second Chance offer: respawn after RespawnDelay without a request
 	kingAccum: number,
 	ready: boolean,
+	lastDash: number, -- os.clock() of the last dash
 }
 
 local STEP = 1 / Config.Arena.TickRate
@@ -931,6 +932,7 @@ function ArenaService.join(player: Player)
 		lifeKills = 0,
 		pendingUntil = nil,
 		secondChanceUsed = false,
+		lastDash = -math.huge,
 		respawning = false,
 		autoRespawn = false,
 		kingAccum = 0,
@@ -1052,6 +1054,47 @@ function ArenaService.secondChance(player: Player): boolean
 	st.secondChanceUsed = true
 	placeAtCell(st, r.x, r.y, now)
 	return true
+end
+
+-- Dash: a server teleport Config.Dash.Cells forward from the runner's last ACCEPTED cell (never the raw client
+-- position) along its facing. The sim walks the line on the next accepted tick, so trail, claims and cuts all apply.
+-- Cooldown is read at request time, so buying Fast Dash mid-cooldown takes effect at once.
+function ArenaService.dash(player: Player): (boolean, any)
+	local st = states[player]
+	if st == nil or st.id == 0 then
+		return false, "not_alive"
+	end
+	local r = sim:runner(st.id)
+	if r == nil or not r.alive then
+		return false, "not_alive"
+	end
+	local hrp = st.hrp
+	if hrp == nil or hrp.Parent == nil or hrp.Anchored or st.settleTarget ~= nil then
+		return false, "busy" -- mid-teleport: the sim cell is not where the character is yet
+	end
+	local now = os.clock()
+	local cooldown = if EconomyService.hasPass(player, "fastDash") then Config.Dash.PassCooldown else Config.Dash.Cooldown
+	if now - st.lastDash < cooldown then
+		return false, "cooldown"
+	end
+	local look = hrp.CFrame.LookVector
+	local dir = Vector3.new(look.X, 0, look.Z)
+	if dir.Magnitude < 0.1 then
+		return false, "busy"
+	end
+	dir = dir.Unit
+	local size = sim.size
+	local tx = math.clamp(math.floor(r.x + 0.5 + dir.X * Config.Dash.Cells), 0, size - 1)
+	local ty = math.clamp(math.floor(r.y + 0.5 + dir.Z * Config.Dash.Cells), 0, size - 1)
+	if tx == r.x and ty == r.y then
+		return false, "busy" -- facing a wall
+	end
+	st.lastDash = now
+	st.settleTries = 0
+	local p = cellCFrame(st, tx, ty).Position
+	teleport(st, CFrame.new(p, p + dir), now)
+	broadcast(Remotes.ArenaEvent, { kind = "dash", id = r.id, x0 = r.x, y0 = r.y, x1 = tx, y1 = ty })
+	return true, { at = workspace:GetServerTimeNow() }
 end
 
 -- After a speed upgrade, a rebirth or a pass grant (2x Speed).
