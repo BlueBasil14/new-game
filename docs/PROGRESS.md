@@ -583,3 +583,9 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
 - **Verified**: check.mjs, xref, headless 18/18 (new `q_dash`: moves 4 cells, no kick, second dash refused "cooldown", Fast Dash dash allowed after 10 s), build_place. **Not seen in Studio** (effect and HUD look unchecked).
 - **Owner TODO**: create the Fast Dash game pass on Roblox and put its id in `Config.Ids.Passes.fastDash` (0 now: card shows, purchase prompt does nothing). Price 149 R$ is a placeholder in `Config.Passes.fastDash`.
 - **2026-11-30 Studio playtest (local build, solo)**: seen live. Q dashes the player forward, no kick and no errors in Output. Floor streak and both shockwave rings read clearly from the game camera; afterimages are visible but small at that distance (brightened: fade 0.6 s, ring 18 studs). HUD button turns dark with the countdown; the icon is now hidden while cooling so the number reads. Clip: `marketing/clips/dash_test.mp4` (not committed). Not checked live: Fast Dash purchase (no pass id yet), mobile tap, gamepad, other players seeing the effect.
+
+## 2026-11-30 Dash loaded into TurfLoop Main (saved, not published)
+- Synced commit a01e0bf into TurfLoop Main (placeId 80441552680451) and saved it as cloud version 14. Not published.
+- The export was built from a clean checkout of a01e0bf. Another session's uncommitted ProfileTemplate.luau change and the rebuilt build/TurfLoop.rbxlx in the main folder were left out and left untouched.
+- Seen in the cloud place: the game boots with a character. Pressing Q while walking dashed on the server: an immediate second Dash request returned "cooldown", and nobody was kicked. Output showed only the expected DataStore, analytics and 203785492 noise.
+- Not checked: the Fast Dash purchase (pass id still 0), touch, gamepad, and a second player.
