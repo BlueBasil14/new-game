@@ -945,7 +945,7 @@ local function buildDash(gui: ScreenGui)
 	btn.Name = "Dash"
 	btn.AnchorPoint = Vector2.new(1, 0)
 	btn.ClipsDescendants = true
-	UiKit.icon(S.dashIcon, { Size = UDim2.fromScale(0.6, 0.6), Position = UDim2.fromScale(0.2, 0.08), parent = btn })
+	local dashIcon = UiKit.icon(S.dashIcon, { Size = UDim2.fromScale(0.6, 0.6), Position = UDim2.fromScale(0.2, 0.08), parent = btn })
 	local key = UiKit.label({ Text = Config.Dash.Key, Size = UDim2.fromScale(0.5, 0.3), Position = UDim2.fromScale(0.25, 0.66), parent = btn })
 	local shutter = UiKit.frame({
 		BackgroundColor3 = INK,
@@ -978,6 +978,7 @@ local function buildDash(gui: ScreenGui)
 		shutter.Size = UDim2.fromScale(1, if cooling then left / DashController.cooldown() else 0)
 		count.Text = if cooling then string.format(S.dashCooldown, math.ceil(left)) else ""
 		key.Visible = not cooling and not UserInputService.TouchEnabled
+		dashIcon.Visible = not cooling
 		if wasCooling and not cooling then
 			scale.Scale = 1.3 -- ready pop
 			TweenService:Create(scale, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()

@@ -1000,8 +1000,8 @@ end
 -- Dash: neon afterimages of the runner along the path, a glowing floor streak and a shockwave ring at both
 -- ends, all in the runner's colour. Plus FOV punch and whoosh for our own dash. Client only, nothing collides.
 local DASH_GHOSTS = 5
-local DASH_FADE = 0.45
-local DASH_RING = 14 -- studs, final ring diameter
+local DASH_FADE = 0.6
+local DASH_RING = 18 -- studs, final ring diameter
 
 local function fxPart(cf: CFrame, size: Vector3, color: Color3, transparency: number, life: number): BasePart
 	local p = Instance.new("Part")
@@ -1065,7 +1065,7 @@ function onDash(ev: any)
 			local t = g / ghosts
 			local pt = from:Lerp(to, t)
 			local base = CFrame.lookAt(Vector3.new(pt.X, rootY, pt.Z), Vector3.new(pt.X + dir.X, rootY, pt.Z + dir.Z))
-			local start = 0.75 - 0.4 * t -- later ghosts are brighter
+			local start = 0.55 - 0.45 * t -- later ghosts are brighter
 			for _, src in parts do
 				local cf = base * root.CFrame:ToObjectSpace(src.CFrame)
 				-- Clone keeps the mesh shape; a non-archivable part falls back to a neon block.
