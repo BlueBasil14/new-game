@@ -73,6 +73,14 @@ Config.CaptureFx = {
 	BannerTime = 1.8,
 }
 
+-- HUD reaction to the local player's own capture: territory-percent chip and coin chip pop, percent counts up.
+Config.CaptureHud = {
+	PopScale = 1.18, -- peak UIScale of the chip
+	PopUp = 0.08, -- seconds to reach the peak
+	PopDown = 0.3, -- seconds back to 1 (Back easing overshoots slightly)
+	CountSeconds = 0.6, -- percent count-up time
+}
+
 -- WallFade: local transparency of the south wall when it hides the runner; WallFadeMargin: studs over which it fades in.
 Config.Camera = { Pitch = 55, MinDistance = 45, MaxDistance = 70, FieldOfView = 70, WallFade = 0.85, WallFadeMargin = 6 }
 -- Studio-only recording cameras for marketing clips (key cycles game -> map -> sky -> game; UI hidden while recording).

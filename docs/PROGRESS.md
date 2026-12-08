@@ -589,3 +589,8 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
 - The export was built from a clean checkout of a01e0bf. Another session's uncommitted ProfileTemplate.luau change and the rebuilt build/TurfLoop.rbxlx in the main folder were left out and left untouched.
 - Seen in the cloud place: the game boots with a character. Pressing Q while walking dashed on the server: an immediate second Dash request returned "cooldown", and nobody was kicked. Output showed only the expected DataStore, analytics and 203785492 noise.
 - Not checked: the Fast Dash purchase (pass id still 0), touch, gamepad, and a second player.
+
+## 2026-12-07 HUD reacts to the player's own capture (HANDOFF queue 6, leftover from critic round one)
+- **What**: when the server's own `claim` ArenaEvent lands for the local player, the map-percent chip and the coin chip in the wallet do a short scale pop (1.18x, 0.08 s up, 0.3 s back with a small overshoot). The percent also counts up (0.6 s, tenths of a percent) instead of jumping. The coin count-up was already there (the wallet's 0.5 s roll when the reward arrives).
+- **How**: `HudController.luau` only, using the existing `ClientState.arenaEvent`; no new remote, no server change. Timings are in `Config.CaptureHud`. Own `PopScale` UIScale, so `UiKit.pulse` is untouched. No restyle.
+- **Verified**: check.mjs, xref 0, headless 18/18. **Not seen in Studio**: feel, size and timing of the pop are unchecked, and so is whether the pop lines up with the coin roll.

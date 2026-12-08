@@ -63,6 +63,30 @@ local MAX_FEED = 4
 local FEED_SECONDS = 5
 local FEED_FADE = 0.5
 local ROLL_SECONDS = 0.5
+local CHUD = Config.CaptureHud
+
+-- Scale pop on a chip when the local player's capture lands (own UIScale, so UiKit.pulse is untouched).
+local function pop(inst: GuiObject)
+	local found = inst:FindFirstChild("PopScale") :: UIScale?
+	local scale: UIScale
+	if found then
+		scale = found
+	else
+		scale = Instance.new("UIScale")
+		scale.Name = "PopScale"
+		scale.Parent = inst
+	end
+	scale.Scale = 1
+	local up = TweenService:Create(scale, TweenInfo.new(CHUD.PopUp, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = CHUD.PopScale })
+	up.Completed:Connect(function()
+		TweenService:Create(scale, TweenInfo.new(CHUD.PopDown, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+	end)
+	up:Play()
+end
+
+local function isMyClaim(event: Types.ArenaEvent): boolean
+	return event.kind == "claim" and event.id == ClientState.arena.myId
+end
 local TICK_SECONDS = 0.5
 local MINI_BLOCK = 8 -- cells per minimap block side
 local MINI_HEIGHT = 0.16 -- fraction of screen height
@@ -173,6 +197,7 @@ local function buildWallet(gui: ScreenGui)
 		crowns = walletRow(wallet, 3, S.crownsIcon, theme.Pink),
 	}
 	local shown: { [string]: number } = {}
+	local coinRow = labels.coins.Parent :: Frame
 
 	local function update()
 		local p = ClientState.profile
@@ -193,6 +218,11 @@ local function buildWallet(gui: ScreenGui)
 	end
 	ClientState.profileChanged:Connect(update)
 	update()
+	ClientState.arenaEvent:Connect(function(event: Types.ArenaEvent)
+		if isMyClaim(event) then
+			pop(coinRow) -- the coin count-up itself is the wallet's existing roll when the reward lands
+		end
+	end)
 	-- ponytail: coin drop on server-sent capture/kill rewards only; passive income (every 10 s) stays silent.
 	ClientState.reward:Connect(function(payload: any)
 		if type(payload) == "table" and type(payload.coins) == "number" and payload.coins > 0 then
@@ -281,11 +311,21 @@ local function buildTopCentre(gui: ScreenGui)
 	local function updateMap()
 		local pct = math.floor(ClientState.myShare() * 1000 + 0.5) / 10
 		if pct ~= lastPct then
+			local old = lastPct
 			lastPct = pct
-			mapMain.Text = string.format(S.percent, pct)
+			-- rollNumber works on integers, so count in tenths of a percent; seconds 0 sets the text at once
+			local seconds = if old >= 0 and pct > old then CHUD.CountSeconds else 0
+			UiKit.rollNumber(mapMain, math.floor(math.max(old, 0) * 10 + 0.5), math.floor(pct * 10 + 0.5), seconds, function(n: number): string
+				return string.format(S.percent, n / 10)
+			end)
 		end
 	end
 	ClientState.arenaChanged:Connect(updateMap)
+	ClientState.arenaEvent:Connect(function(event: Types.ArenaEvent)
+		if isMyClaim(event) then
+			pop(mapChip)
+		end
+	end)
 
 	local function updateTimers()
 		local now = ClientState.serverNow()
