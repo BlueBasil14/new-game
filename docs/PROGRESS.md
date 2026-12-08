@@ -622,3 +622,14 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
   - Whether the Play & collect bar (0.53 x 0.19 of the screen, bottom centre) gets in the way of the thumbstick.
   - Shop cards and the daily panel on a phone.
 - Checks: 52 files compile, specs pass, xref 0, headless 19/19.
+
+## 2026-12-08 Cinema-skill trial: cinematic hook shot (scheduled task, owner request of 2026-12-07)
+- **Made** a 6 s vertical hook (2160x3840, 30 fps, Blender 5.1 Cycles). A dusk school computer lab; the camera pushes in to a beige CRT where an original territory-capture game closes a loop and floods cyan. It ends close on the scanlines so it can cut into the pixel-art shorts. No logos, no text, no people.
+- **Files** (outside the repo): `C:\Users\coolb\Downloads\turfloop_cinema_trial\`
+  - `turfloop_crt_lab_vertical.mp4`, plus the frames, the .blend and the stills
+  - `build_shot.py`, a paste-in script that rebuilds the scene
+  - `SHOT_BRIEF.md` and `REPORT.md`
+- **Spend:** 1 Kie image (GPT Image 2.6 Sunburst, 4K 9:16, 18.32 credits ≈ $0.09) as the reference frame. Approval of that frame was assumed because the owner was away. No Higgsfield, no video generation, nothing posted.
+- **Render:** 82.8 min on the RTX 4070, about 27 s per frame. The background Blender needs `gpu_render.py`, or it falls back to the CPU (about 4x slower).
+- **Weak spots:** the screen colours are paler than the reference, the windows read as flat peach panels, there is little glass reflection, and the last frame still shows the bezel (the screen fills about 90% of the width).
+- **Verdict:** usable for one or two hero hooks after a colour and window fix. It is not worth it for every short. Owner has not seen it yet.
