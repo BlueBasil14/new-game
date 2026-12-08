@@ -498,4 +498,29 @@ function UiKit.toast(text: string, color: Color3?)
 	end)
 end
 
+-- Left-column geometry shared by the HUD rail and the Sky Chest shortcut (pixels). compact = phone-height screen.
+function UiKit.phoneLayout(): { compact: boolean, cell: number, gap: number, x: number, y: number, w: number, h: number, inset: number }
+	local P = Config.PhoneHud
+	local vp = workspace.CurrentCamera.ViewportSize
+	local inset = game:GetService("GuiService").TopbarInset.Height
+	local cell = math.floor(vp.Y * P.Cell)
+	return {
+		compact = vp.Y < P.Height,
+		cell = cell,
+		gap = P.Gap,
+		x = math.floor(vp.X * 0.012),
+		y = math.floor(vp.Y * 0.13) + inset,
+		w = P.Cols * cell + (P.Cols - 1) * P.Gap,
+		h = P.Rows * cell + (P.Rows - 1) * P.Gap,
+		inset = inset,
+	}
+end
+
+-- Calls fn now and whenever the screen size or Roblox's top bar changes.
+function UiKit.onLayoutChange(fn: () -> ())
+	workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fn)
+	game:GetService("GuiService"):GetPropertyChangedSignal("TopbarInset"):Connect(fn)
+	fn()
+end
+
 return UiKit

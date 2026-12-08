@@ -5,6 +5,7 @@ local MarketplaceService=game:GetService("MarketplaceService")
 local Debris=game:GetService("Debris")
 local Shared=game:GetService("ReplicatedStorage").Shared
 local Def=require(Shared.SkyChest)
+local Config=require(Shared.Config)
 local UiKit=require(script.Parent.Parent.ui.UiKit)
 local State=require(script.Parent.Parent.ClientState)
 local Feedback=require(script.Parent.FeedbackController)
@@ -62,7 +63,18 @@ function Controller.start()
 		if ok then MarketplaceService:PromptProductPurchase(Players.LocalPlayer,id) else result.Text=tostring(id) end
 	end});purchase.Visible=false
 	local gui=UiKit.screenGui("SkyChestShortcut",11)
-	UiKit.button({text="Sky Chest",color=UiKit.theme.Yellow,position=UDim2.fromScale(0.015,0.7),size=UDim2.fromScale(0.12,0.065),parent=gui,onClick=function() panel.show();refresh() end})
+	local shortcut=UiKit.button({text="Sky Chest",color=UiKit.theme.Yellow,position=UDim2.fromScale(0.015,0.7),size=UDim2.fromScale(0.12,0.065),parent=gui,onClick=function() panel.show();refresh() end})
+	-- Sits under the HUD rail: below its grid on phone-height screens, shifted by the top bar elsewhere.
+	UiKit.onLayoutChange(function()
+		local L=UiKit.phoneLayout()
+		if L.compact then
+			shortcut.Position=UDim2.fromOffset(L.x,L.y+L.h+L.gap)
+			shortcut.Size=UDim2.fromOffset(L.w,math.floor(L.cell*Config.PhoneHud.ChestHeight))
+		else
+			shortcut.Position=UDim2.new(0.015,0,0.7,L.inset)
+			shortcut.Size=UDim2.fromScale(0.12,0.065)
+		end
+	end)
 	local remote=game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("SkyChestEvent") :: RemoteEvent
 	remote.OnClientEvent:Connect(function(event)
 		if event.kind=="claimed" then Feedback.play("rewardClaim");panel.show();result.Text="You found a free spin!";refresh()

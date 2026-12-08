@@ -603,3 +603,22 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
 - **For the owner:**
   - S2: check that the Sky Chest product description on the Creator Dashboard lists the current prizes (15 and 40 gems, not 25 and 75).
   - S1: decide what a restricted player who buys a spin anyway should get (a fixed reward, or gems for unusable paid credits).
+
+## 2026-12-07 Phone layout pass, left column (lead, HANDOFF queue item 5)
+- **Bug found at 750x381:** the rail starts below Roblox's 58 px top bar, so on any screen shorter than about 640 px it runs into the Sky Chest button (24 px overlap on Codes), and the column reached 0.77 of the screen height, into the thumbstick corner.
+- **Fix:**
+  - New `Config.PhoneHud`, plus `UiKit.phoneLayout()` and `UiKit.onLayoutChange()`.
+  - Below 560 px of height, the rail becomes a 3x3 grid of 40 px icon-only buttons; the notification dots and badges stay.
+  - The Sky Chest button sits right under the grid.
+  - On taller screens the Sky Chest button is now offset by the top bar, so it can't overlap there either.
+  - Files: `HudController.luau`, `SkyChestController.luau`, `UiKit.luau`, `Config.luau`.
+- **Seen in Studio** (scratch build of this tree, solo, Studio window sized to a 750x381 view, not the touch emulator):
+  - The grid spans y 49–177 and the Sky Chest button y 181–213; the bottom-left from 0.71 of the height down is clear.
+  - The desktop view at 2271x935 is unchanged: captioned rail, Sky Chest 82 px below it.
+  - Output showed only the known Studio noise.
+- **Not checked:**
+  - Real touch controls (thumbstick and jump button), because desktop control of Studio could not be approved over Remote Control.
+  - The right-hand buttons (Dash/Skip are about 30 px, small for a thumb).
+  - Whether the Play & collect bar (0.53 x 0.19 of the screen, bottom centre) gets in the way of the thumbstick.
+  - Shop cards and the daily panel on a phone.
+- Checks: 52 files compile, specs pass, xref 0, headless 19/19.

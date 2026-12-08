@@ -81,6 +81,10 @@ Config.CaptureHud = {
 	CountSeconds = 0.6, -- percent count-up time
 }
 
+-- Phone HUD: below Height px of viewport the menu rail becomes a Cols x Rows grid of icon buttons
+-- (Cell = fraction of screen height, Gap px) with the Sky Chest button under it, clear of the thumbstick.
+Config.PhoneHud = { Height = 560, Cell = 0.105, Gap = 4, Cols = 3, Rows = 3, ChestHeight = 0.8 }
+
 -- WallFade: local transparency of the south wall when it hides the runner; WallFadeMargin: studs over which it fades in.
 Config.Camera = { Pitch = 55, MinDistance = 45, MaxDistance = 70, FieldOfView = 70, WallFade = 0.85, WallFadeMargin = 6 }
 -- Studio-only recording cameras for marketing clips (key cycles game -> map -> sky -> game; UI hidden while recording).

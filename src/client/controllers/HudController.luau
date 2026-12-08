@@ -540,7 +540,7 @@ end
 
 -- Button rail -------------------------------------------------------------------------------
 
-local RAIL_BUTTON_HEIGHT = 0.103 -- 8 buttons (Pass added) fit the rail above the Sky Chest button
+local RAIL_BUTTON_HEIGHT = 0.103 -- 8 buttons (Pass added) fit the rail above the Sky Chest button (tall screens)
 local RAIL_TEXT_WIDTH_DIVISOR = 5.2 -- widest label ("Upgrades") fits when TextSize <= width / this
 
 local function buildRail(gui: ScreenGui): (() -> ())
@@ -550,8 +550,11 @@ local function buildRail(gui: ScreenGui): (() -> ())
 		Size = UDim2.fromScale(0.13, 0.48),
 		parent = gui,
 	})
-	belowTopbar(rail, 0.012, 0.13)
-	UiKit.list(rail, { Padding = UDim.new(0.026, 0) })
+	local list = UiKit.list(rail, { Padding = UDim.new(0.026, 0) })
+	-- Phone-height screens: a 3x3 grid of icon-only buttons instead of the tall captioned list.
+	local grid = Instance.new("UIGridLayout")
+	grid.SortOrder = Enum.SortOrder.LayoutOrder
+	grid.FillDirectionMaxCells = Config.PhoneHud.Cols
 
 	local dots: { [string]: Frame } = {}
 	for i, def in S.rail do
@@ -679,7 +682,37 @@ local function buildRail(gui: ScreenGui): (() -> ())
 		end
 	end
 	rail:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitRailText)
-	fitRailText()
+
+	local function layoutRail()
+		local L = UiKit.phoneLayout()
+		if L.compact then
+			rail.Size = UDim2.fromOffset(L.w, L.h)
+			rail.Position = UDim2.fromOffset(L.x, L.y)
+			grid.CellSize = UDim2.fromOffset(L.cell, L.cell)
+			grid.CellPadding = UDim2.fromOffset(L.gap, L.gap)
+			list.Parent = nil
+			grid.Parent = rail
+		else
+			rail.Size = UDim2.fromScale(0.13, 0.48)
+			rail.Position = UDim2.new(0.012, 0, 0.13, L.inset)
+			grid.Parent = nil
+			list.Parent = rail
+		end
+		for _, b in railButtons do
+			local icon = b:FindFirstChild("MenuIcon") :: GuiObject?
+			if icon then
+				icon.AnchorPoint = if L.compact then Vector2.new(0.5, 0.5) else Vector2.new(0, 0.5)
+				icon.Position = UDim2.fromScale(if L.compact then 0.5 else 0.04, 0.5)
+				icon.Size = if L.compact then UDim2.fromScale(0.7, 0.7) else UDim2.fromScale(0.22, 0.8)
+			end
+			local caption = b:FindFirstChild("Caption") :: GuiObject?
+			if caption then
+				caption.Visible = not L.compact
+			end
+		end
+		fitRailText()
+	end
+	UiKit.onLayoutChange(layoutRail)
 
 	return function()
 		local daily = dots.Daily
