@@ -594,3 +594,12 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
 - **What**: when the server's own `claim` ArenaEvent lands for the local player, the map-percent chip and the coin chip in the wallet do a short scale pop (1.18x, 0.08 s up, 0.3 s back with a small overshoot). The percent also counts up (0.6 s, tenths of a percent) instead of jumping. The coin count-up was already there (the wallet's 0.5 s roll when the reward arrives).
 - **How**: `HudController.luau` only, using the existing `ClientState.arenaEvent`; no new remote, no server change. Timings are in `Config.CaptureHud`. Own `PopScale` UIScale, so `UiKit.pulse` is untouched. No restyle.
 - **Verified**: check.mjs, xref 0, headless 18/18. **Not seen in Studio**: feel, size and timing of the pop are unchecked, and so is whether the pop lines up with the coin roll.
+
+## 2026-12-07 Sky Chest paid spin: money and save review (hand-off queue item 8)
+- Reviewed the paid spin (product 3732125306, 39 R$) end to end: receipt, spin request, saves, rejoin, PolicyService gate. Findings are in `docs/SECURITY_REVIEW.md` Part 3. **No Critical or High.**
+- Fixed (Low): `SkyChest.ProductId` now reads `Config.Ids.Products.wheelSpin` instead of a second copy of the id; the duplicate-skin conversion pays the prize table's amount instead of a hard-coded 100.
+- New tests: `tests/skychest.spec.luau` (odds sum to 100, product id matches Config, skin exists) and `tests/headless/r_sky_chest_money.luau` (receipt stays pending when the save fails, no double credit, spend and prize saved together, nothing lost or doubled after a restart).
+- Checks: 52 files compile, specs pass, xref 0, headless 19/19. Passes headless checks only; nothing run in Studio or live.
+- **For the owner:**
+  - S2: check that the Sky Chest product description on the Creator Dashboard lists the current prizes (15 and 40 gems, not 25 and 75).
+  - S1: decide what a restricted player who buys a spin anyway should get (a fixed reward, or gems for unusable paid credits).

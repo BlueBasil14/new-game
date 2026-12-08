@@ -77,3 +77,29 @@ Checks: 44 files compile, specs pass, xref 0, headless 16/16 (new `tests/headles
 - **Seen in Studio (solo, local build, 2x speed because the creator owns every pass):** two full loops with sharp turns and, after a server-side reset, another loop: worst miss from a MoveTo target 2.5 studs, no snap-back, no reload, no kick; turf claimed after the reset; no errors from our scripts.
 - **Not verified:** any of the exploits themselves (no executor); players passing through each other (needs two clients); laggy mobile play under the tighter limit; the C2 reload on a real stall; reset during a real Second Chance; R6 friends.
 - Still open by choice: M4, M5, L1, L5–L8, and Part 1 items 5–9.
+
+## Part 3: Sky Chest paid spin, money and saves (2026-12-07)
+
+_Read-only review of `SkyChestService`, `MonetizationService.processReceipt` (wheelSpin branch), `DataService`, `SkyChest.luau`, the `SkyChest` request route and `SkyChestController`. Product 3732125306, 39 Robux. Owner decision: the paid spin stays. Nothing was run in Studio or on a live server._
+
+**No Critical or High findings.**
+
+| # | Severity | Finding | Where | Status |
+|---|---|---|---|---|
+| S1 | Medium | The PolicyService gate covers the server's `purchase` request and the spend, but not the purchase itself: any client can call `PromptProductPurchase` on the product id. A restricted player who does so (exploit or a stale prompt) pays 39 R$ and gets a paid credit the spin gate then refuses to spend. The same happens if a buyer later becomes restricted. The normal UI never prompts a restricted player. | `MonetizationService` wheelSpin branch, `SkyChestService` spin gate | Open, owner choice: on a restricted receipt give a fixed reward instead (as Battle Pass keys become coins), or let stranded paid credits convert to gems |
+| S2 | Medium (compliance) | `docs/SKY-CHEST.md` says the Roblox product description discloses the odds, but lists the old prizes (25 and 75 gems, 300 s). The code now gives 15 and 40 gems (`docs/BALANCE.md` item 3). If the product description was written from the old table it now misstates the prizes. The in-game panel reads the live table and is correct. | Creator Dashboard, product 3732125306 | Open, owner: check the product description before launch |
+| S3 | Low | The product id was written twice (`SkyChest.ProductId` and `Config.Ids.Products.wheelSpin`). If they drifted apart, the panel would prompt an id the receipt handler does not know, and the receipt would stay pending with nothing granted. | `SkyChest.luau` | Fixed: `SkyChest.ProductId` now reads `Config.Ids.Products.wheelSpin`. Test: `tests/skychest.spec.luau` |
+| S4 | Low | The draw assumes the weights sum to 100 (it rolls 1–100 and the panel shows each weight as a percent). An edit that broke this would misstate the shown odds without any error. | `SkyChestService` draw | Fixed by test: `tests/skychest.spec.luau` checks positive whole weights summing to 100, known prize kinds and that the skin exists |
+| S5 | Low | The duplicate-skin conversion paid a hard-coded 100 gems instead of the prize table's `amount`. | `SkyChestService` | Fixed on the server. The client's "Duplicate → 100 gems!" text is still hard-coded (not this task's file) |
+| S6 | Low | `paidAllowed` does not check that the policy result is a table (BattlePassService does). A nil result throws inside the request's pcall and returns "Spin failed": it fails closed, so no exploit. | `SkyChestService.paidAllowed` | Leave |
+
+Clean:
+- **Receipt idempotent:** the purchase id is checked before and inside the profile update; credit and receipt are written in one update; a duplicate retries the save without granting again; a late duplicate after the credit was spent does not restore it.
+- **NotProcessedYet when a save fails:** both a false and a throwing save leave the receipt pending, and later retries add no second credit (new headless scenario).
+- **Rejoin or crash:** a spin spends the credit and grants the prize in the same in-memory update with no yield between, so a crash before the next save rolls both back together. The session lock stops a second server spending the same credit. A free spin from a chest pickup can be lost only if the server dies before that one save.
+- **Client requests:** `action` is compared against three literals, so any type is safe. The router's token bucket limits rate, the per-player `busy` flag stops overlapping spins and is always cleared, eligibility is read from the server profile only, and the server picks the prize.
+- **Policy gate:** a failed or restricted policy lookup disables both `purchase` and spending paid credits (cached 60 s per player). Free credits are spent first and need no policy check.
+
+Tests added: `tests/skychest.spec.luau`, `tests/headless/r_sky_chest_money.luau` (a failed or throwing save keeps the receipt pending with one credit; spend and prize saved together; a late duplicate receipt gives nothing; after a restart on a new server the credit, coins and gems are unchanged and a replayed receipt grants nothing). Checks: 52 files compile, specs pass, xref 0, headless 19/19.
+
+Could not be assessed without a live server: real PolicyService answers, Roblox's receipt retry schedule, and whether Roblox refunds receipts that stay pending.

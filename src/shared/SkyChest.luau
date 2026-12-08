@@ -1,11 +1,12 @@
 --!strict
--- Exact server odds; UI presents these before any paid spin.
+-- Exact server odds; UI presents these before any paid spin. Weights are percents and must sum to 100 (skychest.spec).
+local Config = require(script.Parent.Config)
 local SkyChest= {
 	Interval = 600, -- BALANCE.md item 3 (was 300)
 	Lifetime = 120,
 	FallSeconds = 3,
 	SpeedSeconds = 180,
-	ProductId = 3732125306,
+	ProductId = Config.Ids.Products.wheelSpin, -- one id: the receipt handler maps this same Config entry
 	Prizes = {
 		{ name = "500 coins", kind = "coins", amount = 500, weight = 35, icon = "economy_coin_stack" },
 		{ name = "15 gems", kind = "gems", amount = 15, weight = 25, icon = "economy_gem" },

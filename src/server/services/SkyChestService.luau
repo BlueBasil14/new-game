@@ -49,7 +49,7 @@ local function handle(player: Player, action: any): (boolean, any)
 		if prize.kind == "coins" or prize.kind == "gems" then Economy.creditInProfile(player, profile, prize.kind, prize.amount, "skyChest")
 		elseif prize.kind == "skin" then
 			duplicate = profile.owned[prize.skin] == true
-			if duplicate then Economy.creditInProfile(player, profile, "gems", 100, "skyChestDuplicate") else profile.owned[prize.skin] = true end
+			if duplicate then Economy.creditInProfile(player, profile, "gems", prize.amount, "skyChestDuplicate") else profile.owned[prize.skin] = true end
 		elseif prize.kind == "speed" then profile.speedBoostUntil = math.max(os.time(), profile.speedBoostUntil) + Def.SpeedSeconds end
 	end)
 	Arena.refreshWalkSpeed(player)
