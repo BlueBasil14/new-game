@@ -9,6 +9,22 @@ _Written 2026-12-07 by the lead. Detail for each step lives in `docs/LAUNCH_CHEC
 - Cloud place TurfLoop Main is at saved version 14 (codes + dash). **Never published.**
 - Never done: a real purchase, two real accounts, a real phone, a person playing with sound.
 
+## Two budgets, used every day
+Both reset **Thursday 5:00 AM** (owner's time). Unused budget is lost, so spread it evenly.
+
+| Budget | What runs on it | Daily pace |
+|---|---|---|
+| **Pro plan** (this Claude app: code, Studio, side sessions) | Code, Studio checks, side sessions, commits. Anything that needs this PC or Roblox Studio. | One batch (2 side sessions + one Studio pass) used ≈ 45% of a 5-hour window and ≈ 5% of the week (measured 2026-12-07). So about **3 batches a day**, each in its own 5-hour window (morning, afternoon, overnight), and never two batches in one window. |
+| **Claude Duet** ($500/week) | Work that needs no Studio and no repo: store page copy, icon/thumbnail briefs and critiques, shorts scripts and captions, balance math, launch posts, reading player feedback after launch. Paste the result into the repo or chat here. | Use it every day; target about $70 per day. |
+
+**Pace check:** each morning the lead reads the Pro weekly %. Target is about 14% per day so the week ends near 100% on Thursday. Behind means add a batch in the next free window. Ahead means drop the overnight batch.
+
+**Duet task queue (owner pastes these into Duet):**
+1. Store page: experience description, three title-card taglines, and 5 thumbnail concepts on the grey floor (briefs in `docs/CHATGPT_TASKS.md`).
+2. Launch post texts for the codes PAPERIO, NEONRUSH, KINGME and BIGLOOP, one per short.
+3. Review the prices in `docs/BALANCE.md` against similar Roblox games, and suggest changes.
+4. After launch: paste the analytics numbers and get a day-by-day read on retention.
+
 ## Week 1 — Dec 7–13: make it launch-safe
 | Who | Task |
 |---|---|
