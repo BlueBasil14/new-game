@@ -484,6 +484,16 @@ do
 			checkInvariants()
 		end
 	end
+	do -- stampBlob (Studio staging): roughly a disc, stays in bounds, marks cells dirty
+		local bs = newSim(60)
+		bs:drainCellChanges()
+		bs:stampBlob(3, 30, 30, 10, 0)
+		local n = bs.grid:count(3)
+		assert(n > 200 and n < 500, "blob size " .. n)
+		assert(#bs:drainCellChanges() == n, "blob cells reported as changes")
+		bs:stampBlob(4, 0, 0, 10, 1)
+		assert(bs.grid:count(4) > 40, "corner blob clipped, not lost")
+	end
 	local secs = os.clock() - t0
 	print(string.format("arenasim soak: 5000 ticks in %.2f s, %d claims, %d cuts, %d revives", secs, claims, cuts, revives))
 	assert(claims > 50 and cuts > 5, "soak exercised the rules")

@@ -238,6 +238,23 @@ if game:GetService("RunService"):IsStudio() then
 		end
 	end)
 	grant.Parent = script
+
+	-- Staged scene for store thumbnails: script.DebugStage:Fire(minRadius, maxRadius) gives every live
+	-- runner a big turf blob around where it stands (cells). Defaults 10..20.
+	local stage = Instance.new("BindableEvent")
+	stage.Name = "DebugStage"
+	stage.Event:Connect(function(lo: any, hi: any)
+		local sim = ArenaService.sim
+		local rlo = math.clamp(tonumber(lo) or 10, 2, 60)
+		local rhi = math.clamp(tonumber(hi) or 20, rlo, 60)
+		for _, r in sim:runners() do
+			if r.alive then
+				sim:clearTrail(r.id)
+				sim:stampBlob(r.id, r.x, r.y, rlo + math.random() * (rhi - rlo), math.random() * 6.28)
+			end
+		end
+	end)
+	stage.Parent = script
 end
 
 -- 4. request router ---------------------------------------------------------------------------------

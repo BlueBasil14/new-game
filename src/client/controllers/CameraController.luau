@@ -21,12 +21,12 @@ local shakeStrength = 0
 local shakeTime = 0
 local shakeTotal = 0
 local holdUntil = 0
-local recMode = "game" -- "game" | "map" | "sky"; only changed by the Studio-only recording key
+local recMode = "game" -- "game" | "map" | "sky" | "free" (camera left where a test script puts it); only changed by the Studio-only recording key
 
 -- Studio-only recording cameras (Main.client binds the key). Hides every ScreenGui while not "game".
 local hiddenGuis: { ScreenGui } = {}
 function CameraController.setRecMode(mode: string)
-	if mode ~= "map" and mode ~= "sky" then
+	if mode ~= "map" and mode ~= "sky" and mode ~= "free" then
 		mode = "game"
 	end
 	recMode = mode
@@ -125,7 +125,7 @@ local function step(dt: number)
 		return
 	end
 	cam.CameraType = Enum.CameraType.Scriptable
-	if os.clock() < holdUntil then
+	if os.clock() < holdUntil or recMode == "free" then
 		return
 	end
 

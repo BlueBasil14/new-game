@@ -699,3 +699,18 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
 - Output: known noise only (DataStore, analytics, 203785492, friend avatar item 81504106).
 - Not checked: a real phone.
 - Checks: 52 files compile, specs pass, xref 0, headless 19/19.
+
+## 2026-12-12 Staged store shots, real-speed capture clip, narrower phone toasts (day batch)
+- **Staging tools (Studio only):**
+  - Server `Main.DebugStage:Fire(minR, maxR)` gives every live runner a wobbly turf blob (`ArenaSim.stampBlob`, spec added).
+  - Client `Debug:Fire("rec", "free")` stops the camera controller so a test script can place the camera.
+  - Both are created only under `RunService:IsStudio()` / the existing client debug gate.
+- **Seen in Studio:** three shots saved in `marketing/thumbnails/`:
+  - `staged_wide_v1.jpg` is the whole arena, angled, with eight coloured territories.
+  - `staged_cut_v1.jpg` shows a runner about to cut a yellow trail.
+  - `staged_close_v1.jpg` is a close-up of a runner leaving a trail.
+  - They are raw frames (1713x946, no text). The close-up shows a friend's real avatar (bots wear friends' avatars), so it should not go on the public store page without that friend's OK.
+- **Real-speed capture clip:** `marketing/thumbnails/capture_realspeed_v1.mp4` (17 s, game camera, HUD on). The runner leaves its turf, cuts through blue turf and closes the loop for "BIG CAPTURE! +1.1%", and coins count up 2,146 → 4,013. It is for the owner to judge star size and camera kick; a person has not watched it at full speed yet.
+- **Phone toasts:** at phone height the toast column is 0.38 of the screen wide instead of 0.5 (`UiKit.toast`), so it should clear the Crowns chip. Seen working at desktop size (King toasts show as before). **Not seen at phone height.**
+- Noticed: a dotted loop-hint stays drawn inside the player's own turf (it looks like the onboarding path hint). Not investigated.
+- Checks: 52 files compile, specs pass, xref 0, headless 19/19.

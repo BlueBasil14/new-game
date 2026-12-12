@@ -475,6 +475,10 @@ function UiKit.toast(text: string, color: Color3?)
 		local limit = Instance.new("UISizeConstraint")
 		limit.MaxSize = Vector2.new(480, 10000)
 		limit.Parent = holder
+		-- Phone height: narrower so toasts clear the Crowns chip on the right.
+		UiKit.onLayoutChange(function()
+			holder.Size = UDim2.fromScale(if UiKit.phoneLayout().compact then 0.38 else 0.5, 0.3)
+		end)
 		toastHolder = holder
 	end
 	local t = UiKit.frame({

@@ -593,6 +593,24 @@ function ArenaSim.clearTrail(self: ArenaSim, id: number)
 	end
 end
 
+-- Studio staging only (store thumbnails): stamps a wobbly disc of turf for runner id around (cx, cy).
+-- phase picks the wobble shape. Overwrites whatever was there, like a spawn patch.
+function ArenaSim.stampBlob(self: ArenaSim, id: number, cx: number, cy: number, radius: number, phase: number)
+	local size = self.size
+	local reach = math.ceil(radius * 1.3)
+	for y = math.max(cy - reach, 0), math.min(cy + reach, size - 1) do
+		for x = math.max(cx - reach, 0), math.min(cx + reach, size - 1) do
+			local dx, dy = x - cx, y - cy
+			local a = math.atan2(dy, dx)
+			local r = radius * (1 + 0.2 * math.sin(3 * a + phase) + 0.1 * math.sin(5 * a + 2 * phase))
+			if dx * dx + dy * dy <= r * r then
+				setCell(self, y * size + x, id)
+			end
+		end
+	end
+	updateKing(self)
+end
+
 function ArenaSim.isAlive(self: ArenaSim, id: number): boolean
 	local r = self.runnersById[id]
 	return r ~= nil and r.alive
