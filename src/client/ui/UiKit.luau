@@ -467,7 +467,7 @@ function UiKit.toast(text: string, color: Color3?)
 			Name = "ToastHolder",
 			BackgroundTransparency = 1,
 			AnchorPoint = Vector2.new(0.5, 0),
-			Position = UDim2.fromScale(0.5, 0.12),
+			Position = UDim2.fromScale(0.5, 0.19), -- below the map pill's chip row (ends at 0.185), so 2x Weekend/Boost stay readable
 			Size = UDim2.fromScale(0.5, 0.3),
 			parent = gui,
 		})

@@ -675,3 +675,17 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
 - **UI overlaps seen, not fixed:**
   - Toasts ("X is the King!") and the "+N Pass XP" float sit over the 2x Weekend chip for about 2 s. Moving them down would hit the Big Capture banner, so this needs one layout decision for the top centre.
 - Checks: 52 files compile, specs pass, xref 0, headless 19/19.
+
+## 2026-12-12 Top-centre pop-ups no longer cover each other (nightly batch, second run)
+- **Problem (found in critic round two):** toasts ("X is the King!", "Bought ...") and the "+N Pass XP" float sat on top of the 2x Weekend / Boost chip, and a second toast covered the BIG CAPTURE banner.
+- **Changed (layout only, three numbers):**
+  - Toasts start at 0.19 of the screen height instead of 0.12, just under the chip row (`UiKit.toast`).
+  - BIG CAPTURE banner at 0.29 instead of 0.22, so two stacked toasts fit above it (`FeedbackController` capture banner).
+  - "+N Pass XP" float rises from 0.42 to 0.37 (just above the runner) instead of 0.20 to 0.15 (`PassController` xpFloat).
+- **Seen in Studio** (scratch build of this tree, solo, weekend chip forced on, toasts and `Debug capture 3` fired in a loop; positions read inside play):
+  - Desktop 1713x946: weekend chip y 64–117, toasts 121–161 and 167–206, banner 216–326. No overlap; screenshot matches.
+  - Phone height 662x381: weekend chip ends at 12, toasts 14–30 and 33–49, banner 52–162. No overlap; screenshot matches.
+- **Not checked:** the Pass XP float on screen (not triggered; only its numbers changed), a real phone.
+- **Still true on phones, not changed:** the banner is a fixed 110 px tall, so at 381 px high it covers the runner for about 2 s; toasts are half the screen wide and touch the Crowns chip edge. Both were already like that.
+- **Store thumbnails tried and dropped for tonight:** plain screenshots from the play camera, the sky camera and the map camera look flat (grey floor, small turf squares) and the camera controller overrides a scripted camera. A good in-game thumbnail needs a staged scene: real large turf for several bots, characters posed, a scripted camera the controller does not reset. The AI icon and two thumbnails from 2026-11-15 are already uploaded (`assets/arcade-commons/launch/`, another session's untracked files); they show a cyan/red tile floor, not the grey one.
+- Checks: 52 files compile, specs pass, xref 0, headless 19/19.

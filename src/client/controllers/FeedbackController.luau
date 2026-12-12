@@ -1396,7 +1396,7 @@ local function buildCaptureGui()
 	group.GroupTransparency = 1
 	group.Visible = false
 	group.AnchorPoint = Vector2.new(0.5, 0)
-	group.Position = UDim2.fromScale(0.5, 0.22) -- below the map pill and its chips, between wallet and leaderboard
+	group.Position = UDim2.fromScale(0.5, 0.29) -- under two stacked toasts (UiKit.toast, from 0.19); below the map pill and its chips, between wallet and leaderboard
 	group.Size = UDim2.new(0.5, 0, 0, 110)
 	local limit = Instance.new("UISizeConstraint")
 	limit.MaxSize = Vector2.new(560, 110)

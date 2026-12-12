@@ -1299,13 +1299,13 @@ local function xpFloat(amount: number)
 	end
 	local f = label(g, string.format(S.xpFloat, UiKit.formatNumber(amount)), {
 		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.fromScale(0.5, 0.2),
+		Position = UDim2.fromScale(0.5, 0.42), -- just above the runner, clear of the top-centre chips, toasts and banner
 		Size = UDim2.fromScale(0.22, 0.05),
 		TextColor3 = GOLD,
 		ZIndex = 70,
 	})
 	outlined(f, INK, 3)
-	tween(f, 1.2, { Position = UDim2.fromScale(0.5, 0.15), TextTransparency = 1 }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+	tween(f, 1.2, { Position = UDim2.fromScale(0.5, 0.37), TextTransparency = 1 }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
 	task.delay(1.3, function()
 		f:Destroy()
 	end)
