@@ -655,3 +655,23 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
   - The coin roll started 0.13 s after the pop began (while the chip was settling) and ran about 0.5 s, so the two line up.
 - Measured by sampling the UI every frame, not watched at real speed by a person. No code changed.
 - Output: only the known noise (DataStore, analytics, 203785492, friends' avatar items 5948551602 and 81504106).
+
+## 2026-12-12 Capture moment, critic round two (HANDOFF queue 6)
+- **Screenshots** (Studio, scratch build, desktop size): trail out, mid-sweep of a real 0.7% loop with the sweep slowed to 6 s, the settled result, and a forced 3% "big capture".
+- **Critic (Sonnet subagent):** 5/10, "fails the launch bar". The main points:
+  - A real sub-1% loop gives almost no visible payoff.
+  - The capture stars were tiny and muddy brown/olive: the colourful icons were tinted by the turf colour.
+  - The minimum kick is too weak.
+- **Applied** (numbers in `Config.CaptureFx`, emitter in `FeedbackController.luau`):
+  - Capture-burst particles are no longer tinted, so they keep the icon colours.
+  - Size 3.2 → 6 studs (`BurstSize`), LightEmission 0.15 → 0.6 (`BurstLight`).
+  - `BurstMin` 28 → 50, `FovMin` 3 → 5, `ShakeMin` 0.15 → 0.3.
+- **Seen in Studio after the change:** a single burst particle renders as a clean yellow star at 6 studs next to the runner. With the burst's lifetime stretched in the test session only, the burst reads as bright gold stars, coins and blue bolts instead of brown specks.
+- **Found along the way:** the small muddy stars near the runner in the frames were mostly the separate confetti layer (0.5-stud stars tinted with player colours). The burst itself dies in under a second, before a screenshot can land.
+- **Not applied, owner's call:**
+  - Big-capture banner from 0.4% instead of 0.8%: it would show on most loops and stop meaning much.
+  - Burst centred near the runner instead of on a ring around the new area: that changes the design.
+- **Not checked:** how any of it feels at real speed (size 6 might cover the runner for a moment; 4–5 if so), the camera kick, sound.
+- **UI overlaps seen, not fixed:**
+  - Toasts ("X is the King!") and the "+N Pass XP" float sit over the 2x Weekend chip for about 2 s. Moving them down would hit the Big Capture banner, so this needs one layout decision for the top centre.
+- Checks: 52 files compile, specs pass, xref 0, headless 19/19.

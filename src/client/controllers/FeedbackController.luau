@@ -607,13 +607,13 @@ local function ringPoint(i: number): RingPoint?
 		pe.Texture = texture
 		pe.Speed = NumberRange.new(8, 18)
 		pe.Lifetime = NumberRange.new(0.6, 1)
-		pe.Size = NumberSequence.new(3.2, 0)
+		pe.Size = NumberSequence.new(CFX.BurstSize, 0)
 		pe.Transparency = NumberSequence.new(0, 1)
 		pe.SpreadAngle = Vector2.new(180, 180)
 		pe.EmissionDirection = Enum.NormalId.Top
 		pe.Acceleration = Vector3.new(0, 6, 0)
 		pe.Drag = 2
-		pe.LightEmission = 0.15
+		pe.LightEmission = CFX.BurstLight
 		pe.Rotation = NumberRange.new(-180, 180)
 		pe.RotSpeed = NumberRange.new(-120, 120)
 		pe.Parent = part
@@ -638,7 +638,6 @@ local function captureBurst(pos: Vector3, cells: number, id: number, t: number, 
 	local points = if low then 2 else CFX.BurstPoints
 	local radius = math.min(math.sqrt(cells / math.pi) * Config.Arena.CellSize, CFX.RingMaxRadius)
 	local each = math.max(1, math.floor(total / points / #BURST_TEXTURES + 0.5))
-	local color = ColorSequence.new(TurfRenderer.colorOf(id))
 	local spin = rng:NextNumber(0, math.pi * 2)
 	for i = 1, points do
 		local point = ringPoint(i)
@@ -646,8 +645,7 @@ local function captureBurst(pos: Vector3, cells: number, id: number, t: number, 
 			local a = spin + (i - 1) / points * math.pi * 2
 			point.part.CFrame = CFrame.new(pos + Vector3.new(math.cos(a) * radius, 0, math.sin(a) * radius))
 			for _, pe in point.emitters do
-				pe.Color = color
-				pe:Emit(each)
+				pe:Emit(each) -- default white Color: the icons keep their own colours (tinting them by turf colour read as mud)
 			end
 		end
 	end
