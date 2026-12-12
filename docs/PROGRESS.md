@@ -689,3 +689,13 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
 - **Still true on phones, not changed:** the banner is a fixed 110 px tall, so at 381 px high it covers the runner for about 2 s; toasts are half the screen wide and touch the Crowns chip edge. Both were already like that.
 - **Store thumbnails tried and dropped for tonight:** plain screenshots from the play camera, the sky camera and the map camera look flat (grey floor, small turf squares) and the camera controller overrides a scripted camera. A good in-game thumbnail needs a staged scene: real large turf for several bots, characters posed, a scripted camera the controller does not reset. The AI icon and two thumbnails from 2026-11-15 are already uploaded (`assets/arcade-commons/launch/`, another session's untracked files); they show a cyan/red tile floor, not the grey one.
 - Checks: 52 files compile, specs pass, xref 0, headless 19/19.
+
+## 2026-12-12 BIG CAPTURE banner scales with screen height (nightly batch, second run)
+- **Problem:** the banner was a fixed 110 px tall, so on a 381 px phone screen it reached the runner for about 2 s.
+- **Changed:** its height is now 0.12 of the screen, still capped at 110 px (`FeedbackController` capture banner size).
+- **Seen in Studio** (scratch build, solo):
+  - Phone height 662x381: banner 46 px tall, bottom at y 156; the runner's head is at y 179, so it no longer covers the runner. Weekend chip, two toasts and the banner all separate on the screenshot. Text readable.
+  - Desktop 1713x946: banner 560x110 at y 216–326, the same as before.
+- Output: known noise only (DataStore, analytics, 203785492, friend avatar item 81504106).
+- Not checked: a real phone.
+- Checks: 52 files compile, specs pass, xref 0, headless 19/19.
