@@ -742,6 +742,8 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
   - Code **NEWYEAR** gives 30 gems and the code-only Countdown skin (white/purple hex).
 - `Catalog.isReleaseOpen` and `Catalog.featured` now handle a second content update (`isFresh` helper). Week two behaves as before; its spec still passes unchanged.
 - **Spec:** the items are hidden and the code is closed before Start; week two does not open them; after Start they are for sale, featured and the code works; Countdown is never sold.
-- **Not seen in Studio:** the shop with the update switched on. It uses existing pattern textures (stars, stripes, hex), so it should draw like the other rares.
+- **Seen in Studio** (scratch build with `Config.NewYear.Start` set to today; the committed value stays 0):
+  - Midnight Gold and Firework Fuse lead the Featured row at -20%, drawn with their star and stripe textures.
+  - NEWYEAR redeems for 30 gems and the item; a second try returns `already_used`.
 - The step to switch it on is in `docs/LAUNCH_CHECKLIST.md`.
 - Checks: 52 files compile, specs pass, xref 0, headless 19/19.
