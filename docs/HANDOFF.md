@@ -35,13 +35,13 @@ Paid Sky Chest spin, strength of 2x Speed, bot tag, Starter Pack repeats, week-t
 9. Launch steps: `docs/LAUNCH_CHECKLIST.md`. Retention plan: `docs/ALGORITHM_PLAN.md`.
 10. Done 2026-12-12 (see PROGRESS):
     - Store thumbnails v1+v2 in `marketing/thumbnails/` (best: `thumb_4_hero_run.png`); store copy in `docs/STORE_PAGE.md`.
-    - Cloud place synced and saved as v15 (not published).
+    - Cloud place synced and saved as v16 (not published).
     - Staging hooks: server `DebugStage`, client `rec free`.
     - King toasts throttled.
 11. Open lead tasks:
     - A 20–30 s gameplay video with a bot cut. Two scripted takes failed: server-driven `MoveTo` desyncs the client copy, and the client-driven take hit the wall. A person playing and recording is the easier route.
     - Phone-height check of the narrower toasts (needs the device emulator).
-    - Before Dec 19, re-sync the cloud place if code changed after v15.
+    - Before Dec 19, re-sync the cloud place if code changed after v16.
 
 ## 6. Where the code and the design disagree (code is right unless the owner says otherwise)
 - GDD G4.4 "no purchase affects speed" and "no paid random items": the 2x Speed pass and the paid Sky Chest spin exist on the owner's and another session's initiative.

@@ -747,3 +747,6 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
   - NEWYEAR redeems for 30 gems and the item; a second try returns `already_used`.
 - The step to switch it on is in `docs/LAUNCH_CHECKLIST.md`.
 - Checks: 52 files compile, specs pass, xref 0, headless 19/19.
+
+## 2026-12-12 Cloud place re-synced: v16 (not published)
+- TurfLoop Main now matches the tree after the New Year update (`NewYear.Start` = 0 in the place, so the update stays hidden). One solo play: 9 bots, turf drawing, known noise only (plus Roblox's own TexturePack rate limit for avatar textures). Saved as **version 16**. Not published.
