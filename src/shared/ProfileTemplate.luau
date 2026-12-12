@@ -1,6 +1,7 @@
 --!strict
 local Config = require(script.Parent.Config)
 local Types = require(script.Parent.Types)
+local Catalog = require(script.Parent.Catalog)
 
 type Profile = Types.Profile
 
@@ -149,6 +150,11 @@ function ProfileTemplate.reconcile(data: any, now: number): Profile
 		end
 	end
 
+	-- Retired cosmetics cannot remain equipped after a catalog removal.
+	for kind, fallback in template.equipped do
+		local item = Catalog.byId(out.equipped[kind])
+		if item == nil or item.type ~= kind then out.equipped[kind] = fallback end
+	end
 	out.v = Config.Data.Version
 	return (out :: any) :: Profile
 end

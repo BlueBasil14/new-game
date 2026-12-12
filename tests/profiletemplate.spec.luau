@@ -40,6 +40,8 @@ assert(deepEqual(ProfileTemplate.reconcile(d, NOW), d), "reconcile(default) idem
 
 -- repair a damaged profile
 local receipts = {}
+local retired = ProfileTemplate.reconcile({equipped={skin="ac_six_seven_skin",trail="ac_code_rot_trail",effect="ac_w_chews_effect"}}, 100)
+assert(retired.equipped.skin=="default" and retired.equipped.trail=="default_trail" and retired.equipped.effect=="sparkle", "removed cosmetics fall back to defaults")
 for i = 1, 80 do
 	receipts[i] = "r" .. i
 end
