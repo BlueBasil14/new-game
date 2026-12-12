@@ -1,42 +1,43 @@
-# Morning summary, 2026-11-13
+# Morning summary, Saturday 2026-12-12
 
-Three scheduled runs worked overnight (02:00, 05:00, 08:00). Details are in `docs/PROGRESS.md`.
+The overnight batch ran from about 00:15 to 01:30. Everything is saved and pushed. Nothing was published.
 
-## What changed overnight
-All of it is on the client, committed and pushed on `claude/hopeful-shannon-w2qsd8`.
-- **Speed lines** behind your runner while you are outside your turf.
-- **Hit-stop**: a 0.08 s freeze of camera and animation when you cut someone.
-- **Elimination pop**: a cut runner bursts into pieces that fly up and fade (0.6 s).
-- **South wall fades** when it would hide your runner from the camera.
-- **Shop tabs** all use one text size.
-- The claim wave (from the evening before) was checked in Studio for the first time.
-- Test-only hooks for Studio: replay a cut, slow the claim wave.
+## What got done
+1. **Phone buttons are bigger.** On a phone-sized screen, the Invite, 2x Speed, Dash and Skip Music buttons were 25–33 px, too small for a thumb. They are now 44 px and sit in one row, clear of Roblox's jump button. *Seen in Studio at phone size. Not tried on a real phone.*
+2. **Play & collect bar moved on phones.** It reached into the area where your left thumb steers, so it is now narrower and moved a little right. *Seen in Studio at phone size.*
+3. **Shop prices show on phones.** The shop cards were so tall that the price buttons started off-screen. The cards are now a bit shorter and the prices show straight away. *Seen in Studio, before and after.* The Daily panel already fit, and the computer-sized view is unchanged.
+4. **Capture pop checked.** The territory number and the coin counter pop and count up when you close a loop, and the two line up. *Measured in Studio on real loops; nobody has watched it at full speed.*
+5. **Capture moment, second review.** A reviewer scored it 5 out of 10: a normal small loop gives too little payoff. Changes made:
+   - The stars, coins and bolts that burst out are now bright and full-colour instead of dull brown specks.
+   - They are about twice as big.
+   - The camera kick on a small loop is a little stronger.
+   *Seen in Studio as still pictures only; how it feels at real speed is unchecked.*
+6. **Old "No asset content" warning:** it did not come back tonight and the images check out fine, so it is closed.
 
-## Checked live in Studio
-Solo play in a second Studio window on `build/TurfLoop.rbxlx`. Output was clean apart from the usual Studio noise (DataStore not available, one old image id).
-- Speed lines turn on outside own turf and off inside. They are faint at phone size.
-- Hit-stop measured at about 0.08 s; animations pause and resume.
-- Claim wave seen once, slowed down to 12 s.
-- Wall fade: none far from the wall, full at the wall, back to none after walking away.
-- Elimination pop on real cuts: 4 bot-on-bot cuts and 1 cut of the player by a bot all produced the pop, at floor height. Measured by numbers, not watched.
-- Death panel, auto-respawn, coins for loop claims, Shop and Settings panels with the new icons.
+## Broken or blocked
+- Nothing is broken. All checks pass.
+- Not checked: a real phone or touch screen. Desktop control isn't approved at night, so Studio's phone emulator couldn't be used either.
+- Small overlap: "X is the King!" and "+N Pass XP" cover the "2x Weekend" tag for about 2 seconds.
+- Another session still has unsaved changes (player save template and the main build file). They were left alone.
 
-## Not checked
-- **How any of it feels at real speed.** Nobody has watched these effects; they were measured or seen in still screenshots.
-- Sounds. 8 of 20 sound ids are still empty (trail loop, big claim, snip, crown fanfare, UI hover, quest complete, lobby music, arena music).
-- Two players together, the desktop view, and frame rate on a real phone.
-- The new icon UI on the phone emulator (blocked, see below).
+## Your to-dos (this week first)
+1. Creator Dashboard: check every pass and product price (2x Speed should be 399). Create the **Fast Dash** pass (149 Robux) and send its id.
+2. Play 10 minutes with sound on, and say what feels wrong. Especially: do the new capture stars feel good or too big?
+3. Two-account test with a friend in the cloud place.
+4. Go-ahead for one real 9-Robux Skip Music purchase on a private server.
+5. Two decisions from the reviewer:
+   - Show the "BIG CAPTURE!" banner on smaller loops (0.4% instead of 0.8%)?
+   - Burst the stars around your runner instead of around the new area?
+6. Sky Chest: check that its product description lists 15 and 40 gems, and decide what a restricted player who buys a spin should get.
+7. Next week: Maturity questionnaire (declare paid random items), name, description, devices, 16 players, private servers on.
+8. Next week: **publish on Friday Dec 19** and post the launch codes with the first shorts.
 
-## Open problems
-1. **Another session's work is still not committed**: the Arcade Commons icons and the sound system (`UiKit.luau`, `HudController.luau`, `ArcadeIcons.luau`, `assets/`, `default.project.json`, `tools/build_place.py`, two sections of `docs/PROGRESS.md`). The lead did not touch these files. This blocks the tutorial hand fix (GAP-08) and the phone layout pass.
-2. The cloud place "11132026_2" open in Studio still has **old scripts** (none of the overnight effects). `build/TurfLoop.rbxlx` on disk is current, but it is not committed because it contains the uncommitted work from point 1.
-3. The tutorial hand sits over the wallet instead of the Upgrades button (GAP-08).
-4. Skin patterns are large light blocks, not real patterns (GAP-17). Needs textures.
-5. Passes, products and badges are not created on Roblox, so every purchase shows "Coming soon" (GAP-02).
+## Pro usage
+- Start: 5-hour window 2%, weekly 2% shown as 0%.
+- End: 5-hour window 18%, weekly 2%.
+- **Well behind pace.** The week resets Thursday 5 AM and should be near 28% by now. Run a batch in each free window today and tomorrow (morning, afternoon and overnight).
 
-## Decisions waiting on you
-1. **Uncommitted UI and sound work**: have that session commit it, or tell the lead to review and commit it.
-2. **Play it yourself for five minutes** (open `build/TurfLoop.rbxlx`, press Play) and say whether hit-stop, speed lines, pop and claim wave feel right. Speed lines may need to be stronger.
-3. **Cloud place**: should the lead load the current build into "11132026_2"? It was left alone because another session was using it.
-4. **Roblox ids**: creating passes, products and badges needs your account. Nothing was created, no Robux spent, nothing published.
-5. **Sounds**: pick the remaining 8, or let the lead choose from the licensed libraries.
+## Next lead tasks
+1. Store page: icon, 3–5 thumbnails and a 20–30 second gameplay video on the grey floor.
+2. Move the top-centre pop-ups so they don't cover the 2x Weekend tag.
+3. Have someone watch a capture at real speed (a screen recording from Studio) and fine-tune the star size.
