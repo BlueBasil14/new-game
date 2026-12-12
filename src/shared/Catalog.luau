@@ -13,7 +13,7 @@ export type Item = {
 	crownsRequired: number?,
 	source: string?, -- "vip" | "neonPack" | "starterPack" | "group" | "daily7" | "daily28" | "crownRush" | "pass" | "code"
 	default: boolean?,
-	release: string?, -- "weekTwo": hidden until Config.WeekTwo.Start
+	release: string?, -- "weekTwo" / "newYear": hidden until Config.WeekTwo.Start / Config.NewYear.Start
 	priceTier: string?, -- Config.Prices key when it differs from rarity (biome skins)
 	anim: string?, -- animated turf: "pulse" | "flow" | "drift" | "rainbow" (TurfRenderer)
 	biome: boolean?, -- 3D biome skin (scenery from Biomes.bySkin)
@@ -165,6 +165,12 @@ add("skin", "rare", "sunset_grid", "Sunset Grid", "#FF8A3D", "#FF4F8B", "checker
 add("trail", tierOf("trail", "stars", "#7C5CFF"), "trail_comet", "Comet Tail", "#FFFFFF", "#7C5CFF", "stars", WEEK_TWO)
 add("trail", "exclusive", "crown_rush_trail", "Crown Rush Trail", "#FFC83D", "#2B2F3A", "stars", { source = "crownRush", release = "weekTwo" })
 
+-- New Year update: hidden until Config.NewYear.Start (Countdown comes only from the NEWYEAR code)
+local NEW_YEAR = { release = "newYear" }
+add("skin", "rare", "midnight_gold", "Midnight Gold", "#FFC83D", "#1B2238", "stars", NEW_YEAR)
+add("trail", "rare", "firework_fuse", "Firework Fuse", "#FF4F8B", "#FFE14D", "stripes", NEW_YEAR)
+add("skin", "exclusive", "code_countdown", "Countdown", "#FFFFFF", "#7C5CFF", "hex", { source = "code", release = "newYear" })
+
 -- Turf Pass season 1 "Neon Rush" (BattlePass.luau): earned on the pass, never sold. Hidden from the shop until
 -- the season opens (release "pass").
 local PASS = { source = "pass", release = "pass" }
@@ -199,8 +205,17 @@ function Catalog.isReleaseOpen(release: string?, now: number): boolean
 		local bp = Config.BattlePass
 		return bp.Start > 0 and now >= bp.Start
 	end
-	local start = Config.WeekTwo.Start
+	local start = if release == "newYear" then Config.NewYear.Start else Config.WeekTwo.Start
 	return start > 0 and now >= start
+end
+
+-- A content update's items lead the Featured row for its first FeaturedDays (WeekTwo, NewYear).
+local function isFresh(release: string?, dayNumber: number): boolean
+	local cfg = if release == "weekTwo" then Config.WeekTwo elseif release == "newYear" then Config.NewYear else nil
+	if cfg == nil or cfg.Start <= 0 then
+		return false
+	end
+	return dayNumber * 86400 + 86399 >= cfg.Start and dayNumber < cfg.Start // 86400 + cfg.FeaturedDays
 end
 
 function Catalog.byId(id: string): Item?
@@ -255,12 +270,9 @@ function Catalog.featured(dayNumber: number): { string }
 	local dayStart = dayNumber * 86400
 	local ids = {}
 	local out = {}
-	-- The week-two items lead the row for their first FeaturedDays.
-	local start = Config.WeekTwo.Start
-	local fresh = start > 0 and dayStart + 86399 >= start and dayNumber < start // 86400 + Config.WeekTwo.FeaturedDays
 	for _, item in items do
 		if isPurchasable(item, dayStart + 86399) then
-			if fresh and item.release == "weekTwo" and #out < Config.Prices.FeaturedCount then
+			if isFresh(item.release, dayNumber) and #out < Config.Prices.FeaturedCount then
 				table.insert(out, item.id)
 			else
 				table.insert(ids, item.id)
@@ -363,6 +375,7 @@ Catalog.codes = {
 	RELEASE = { coins = 1000 },
 	TURF = { gems = 25 },
 	CROWNRUSH = { gems = 50 }, -- week-two code, works from Config.WeekTwo.Start
+	NEWYEAR = { gems = 30, items = { "code_countdown" } }, -- New Year code, works from Config.NewYear.Start
 	-- Promo-video codes (owner 2026-11-22). Never expire. Shown in marketing/videos (tools/video/hype.py PROMO_CODES).
 	PAPERIO = { coins = 1000, items = { "code_retro_lab" } },
 	NEONRUSH = { gems = 25, items = { "code_rush_hour" } },
@@ -370,7 +383,7 @@ Catalog.codes = {
 	BIGLOOP = { coins = 2500 },
 } :: { [string]: CodeReward }
 -- Codes that only work once their release is open (Catalog.isReleaseOpen).
-Catalog.codeRelease = { CROWNRUSH = "weekTwo" } :: { [string]: string }
+Catalog.codeRelease = { CROWNRUSH = "weekTwo", NEWYEAR = "newYear" } :: { [string]: string }
 
 Catalog.badges = {
 	{ key = "firstLoop", name = "First Loop" },

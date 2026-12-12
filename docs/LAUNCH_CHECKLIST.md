@@ -39,6 +39,8 @@ _Written 2026-11-16. "Owner" steps need your Roblox account. "Lead" steps are fo
 - [ ] Day 5: announce the week-two update in game (not built: post it in the group and the game description for now).
 - [ ] **Lead, days 8–10:** the week-two update is already in the code and switched off. Set `Config.WeekTwo.Start` (unix time, 00:00 UTC of the ship day) and `Config.CrownRush.Start`/`End` (the weekend), run the checks and republish with migration. That shows Tide Pool, Sunset Grid and Comet Tail in the Featured row, opens the CROWNRUSH code (50 gems), and starts Crown Rush (King earns 2x; 5 minutes as King in total wins the Crown Rush Trail).
 - [ ] **Owner:** post the CROWNRUSH code in the group on update day.
+- [ ] **Lead, around Dec 30–Jan 1:** the New Year update is in the code and switched off. Set `Config.NewYear.Start` (00:00 UTC of the ship day), run the checks and republish with migration. Midnight Gold and Firework Fuse then lead the Featured row for 7 days, and the NEWYEAR code opens (30 gems + the code-only Countdown skin).
+- [ ] **Owner:** post the NEWYEAR code with a short on update day.
 - [ ] Once there is a video and real numbers: nominate the game through Roblox's standout-games form.
 
 ## Things that are not ready and are not blockers

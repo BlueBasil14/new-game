@@ -136,6 +136,9 @@ Config.UpgradeOrder = { "coinBoost", "speed", "shield", "startSize" }
 -- items and the CROWNRUSH code stay hidden. Set it to day 8-10 after launch. From Start the new items are
 -- for sale and fill the Featured row for FeaturedDays.
 Config.WeekTwo = { Start = 0, FeaturedDays = 7 }
+-- New Year update (ship plan week 4): same rules as WeekTwo. Start = 0 hides Midnight Gold, Firework Fuse and the
+-- NEWYEAR code (30 gems + the code-only Countdown skin). Set it to 00:00 UTC of the day you republish.
+Config.NewYear = { Start = 0, FeaturedDays = 7 }
 -- Crown Rush weekend: between Start and End (unix, 0 = off) the King earns KingMultiplier x coins, and holding
 -- the crown for PrizeSeconds in total during the event wins the limited Trail.
 Config.CrownRush = { Start = 0, End = 0, KingMultiplier = 2, PrizeSeconds = 300, Trail = "crown_rush_trail" }

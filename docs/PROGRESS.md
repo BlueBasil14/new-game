@@ -735,3 +735,13 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
 - Raw frames are `hero_run_v2.jpg` and `hero_turf_v2.jpg`. The runner is about 5x bigger on screen than in v1, which fixes v1's main weakness.
 - **Recommendation for the store:** thumb_4 first, then thumb_1 and thumb_2. Thumb_3 shows a friend's avatar, so ask that friend first or leave it out.
 - **Test-harness oddity, not a player bug as far as seen:** when the server drives the player's character with `Humanoid:MoveTo`, the client copy of the character sometimes stops (client at one spot, server at another, no warnings in Output). Real players move with their own input, so this path is test-only. Watch for it in the two-account test anyway: any client/server position split there would be a real bug.
+
+## 2026-12-12 New Year update built, switched off (ship plan week 4)
+- **Added**, hidden until `Config.NewYear.Start` is set (0 now):
+  - Midnight Gold (rare skin, gold/navy stars) and Firework Fuse (rare trail, pink/yellow stripes) go on sale and lead the Featured row for 7 days.
+  - Code **NEWYEAR** gives 30 gems and the code-only Countdown skin (white/purple hex).
+- `Catalog.isReleaseOpen` and `Catalog.featured` now handle a second content update (`isFresh` helper). Week two behaves as before; its spec still passes unchanged.
+- **Spec:** the items are hidden and the code is closed before Start; week two does not open them; after Start they are for sale, featured and the code works; Countdown is never sold.
+- **Not seen in Studio:** the shop with the update switched on. It uses existing pattern textures (stars, stripes, hex), so it should draw like the other rares.
+- The step to switch it on is in `docs/LAUNCH_CHECKLIST.md`.
+- Checks: 52 files compile, specs pass, xref 0, headless 19/19.

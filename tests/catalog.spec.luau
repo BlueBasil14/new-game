@@ -24,10 +24,11 @@ end
 local expect = {
 	-- owner 2026-11-17: colours common, patterns rare, animated (effects) and 3D (biomes) legendary
 	-- + Turf Pass season 1 (source "pass"): 4 animated Legendary skins + 4 matching trails, 6 Rare skins, 2 trails
-	["skin:common"] = 8, ["skin:rare"] = 23 + 6, ["skin:legendary"] = 1 + 4, ["skin:crown"] = 4,
-	["trail:common"] = 2 + 1, ["trail:rare"] = 7 + 1, ["trail:legendary"] = 4,
+	["skin:common"] = 8, ["skin:rare"] = 23 + 6 + 1, ["skin:legendary"] = 1 + 4, ["skin:crown"] = 4,
+	["trail:common"] = 2 + 1, ["trail:rare"] = 7 + 1 + 1, ["trail:legendary"] = 4,
 	["effect:legendary"] = 4,
-	["skin:exclusive"] = 10 + 2, ["trail:exclusive"] = 3 + 1, -- skin +streak_month (T-RET-02, departs from GDD G3.6); + promo-code Retro Lab, Royal Carpet, Rush Hour (2026-11-22)
+	["skin:exclusive"] = 10 + 2 + 1, ["trail:exclusive"] = 3 + 1, -- skin +streak_month (T-RET-02, departs from GDD G3.6); + promo-code Retro Lab, Royal Carpet, Rush Hour (2026-11-22)
+	-- + New Year update (2026-12-12): Midnight Gold (skin rare), Firework Fuse (trail rare), Countdown (code skin)
 }
 for k, v in expect do
 	eq(counts[k], v, "count " .. k)
@@ -192,4 +193,24 @@ do
 	eq(Formulas.coinMultiplier(king), Formulas.coinMultiplier(base) * Config.CrownRush.KingMultiplier, "king multiplier")
 	Config.CrownRush.Start, Config.CrownRush.End = 0, 0
 end
-return "catalog ok (incl. week two)"
+
+-- New Year update: hidden while Config.NewYear.Start = 0; independent of week two.
+do
+	local NOW = 1800000000
+	local gold = Catalog.byId("midnight_gold") :: Catalog.Item
+	eq(Catalog.isPurchasable(gold, NOW), false, "new-year item for sale before Start")
+	eq(Catalog.isReleaseOpen(Catalog.codeRelease.NEWYEAR, NOW), false, "NEWYEAR open before Start")
+	local day = NOW // 86400
+	Config.WeekTwo.Start = day * 86400
+	eq(Catalog.isPurchasable(gold, NOW), false, "week two opened the new-year items")
+	Config.WeekTwo.Start = 0
+	Config.NewYear.Start = day * 86400
+	eq(Catalog.isPurchasable(gold, NOW), true, "new-year item not for sale after Start")
+	eq(Catalog.isReleaseOpen(Catalog.codeRelease.NEWYEAR, NOW), true, "NEWYEAR closed after Start")
+	eq(Catalog.isPurchasable(Catalog.byId("code_countdown") :: Catalog.Item, NOW), false, "code skin for sale")
+	local f = Catalog.featured(day)
+	eq(table.find(f, "midnight_gold") ~= nil and table.find(f, "firework_fuse") ~= nil, true, "new-year items not featured")
+	eq(table.find(f, "tide_pool"), nil, "unreleased week-two item featured")
+	Config.NewYear.Start = 0
+end
+return "catalog ok (incl. week two, new year)"
