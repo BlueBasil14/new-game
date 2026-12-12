@@ -11,7 +11,7 @@ Learned the hard way over the first sessions. Read before the first Studio call.
 ## The loop
 1. Edit code in `src/` only. Never edit scripts in Studio: the next sync overwrites them.
 2. Run the checks (see `CLAUDE.md`), then `py tools/build_place.py`.
-3. Test on the local build in a **second Studio window**: `Start-Process build\TurfLoop.rbxlx`, wait about 35 s, `list_roblox_studios`, play, test, stop, then close that window (`Stop-Process` on the process whose title contains `TurfLoop.rbxlx`).
+3. Test on the local build in a **second Studio window**: `Start-Process build\TurfLoop.rbxlx`, wait about 35 s, `list_roblox_studios`, play, test, stop, then close that window with the MCP `close_place` tool (not `Stop-Process`: see Other agents).
 4. When it is right, load it into the cloud place and save (below).
 
 ## Loading the build into the cloud place
@@ -56,4 +56,5 @@ A new empty place also needs: the default Baseplate and SpawnLocation removed, `
 - Friends' real avatars load in Studio, so bots show the owner's real friends there.
 
 ## Other agents
+- **Never `Stop-Process` a Studio window.** All Studio windows can share one process, so killing "the TurfLoop window" can close another session's Studio (seen 2026-12-12). Stop play, then use the MCP `close_place` tool.
 Other sessions (ChatGPT, a terminal Claude) edit this same folder and sometimes the same Studio. Before any Studio call run `list_roblox_studios`; if a place is already in Play mode and you did not start it, leave it alone.
