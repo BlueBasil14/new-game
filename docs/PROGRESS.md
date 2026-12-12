@@ -647,3 +647,11 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
 - **Not checked:** a real touch device or the touch emulator (desktop control not approved at night), so the jump button and thumbstick positions are from Roblox's default layout, not seen.
 - **Open bug, queue 7 (`No asset content representation`):** not reproduced. The star, energy and coin ids are plain Image assets (type 1), preload with status Success, and two play sessions with bot captures plus a forced capture logged no such line. Most likely it was a short-lived problem right after upload. Leave it closed unless it comes back.
 - Checks: specs pass, xref 0, headless 19/19.
+
+## 2026-12-12 HUD capture pop seen in Studio (follow-up to 2026-12-07, commit eb397c9)
+- **Seen in Studio** (scratch build, solo, desktop size): the character walked two real loops out of its home turf and back (server `MoveTo`, no teleport, no kick).
+  - Both the map-percent chip and the coin chip popped to 1.18x in about 0.08 s, dipped to 0.98 and settled at 1.0 by about 0.35 s.
+  - The percent counted up 0.1% → 0.5% in steps of a tenth instead of jumping.
+  - The coin roll started 0.13 s after the pop began (while the chip was settling) and ran about 0.5 s, so the two line up.
+- Measured by sampling the UI every frame, not watched at real speed by a person. No code changed.
+- Output: only the known noise (DataStore, analytics, 203785492, friends' avatar items 5948551602 and 81504106).
