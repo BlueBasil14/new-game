@@ -18,12 +18,21 @@ Everything is saved and pushed. Nothing was published or uploaded to your store 
 6. **Real-speed capture clip** so you can judge the stars and camera shake: `marketing/thumbnails/capture_realspeed_v1.mp4`, 17 seconds. Your runner steals blue turf, closes the loop for "BIG CAPTURE!" and the coins count up.
 7. **The cloud place (TurfLoop Main) has all of today's work** (saved version 16). Not published.
 
-## New game: Balloon Rush (started today)
-A second session is building a new game in `C:\Users\coolb\new game\balloon-rush`:
-- You pump air into a balloon to rise through sky layers (Meadow, Clouds, Storm, Aurora, Space) and earn coins the higher you go.
-- Upgrades, rebirth, and darts to pop other players' balloons.
-- It already runs in Studio: rising, layer banners, upgrades and popping. Screenshots are in `balloon-rush/docs/screens/`.
-- Its own summary will be at the top of `balloon-rush/docs/PROGRESS.md`.
+## New game: Balloon Rush (started today, first playable version done)
+In the `new game/balloon-rush` folder:
+- **How it plays:** hold click, Space or PUMP to inflate your balloon and rise. The higher you are, the more coins per second; air leaks, so you keep pumping.
+- **Five sky layers** (Meadow, Clouds, Storm, Aurora, Space), each with a first-visit coin bonus.
+- **Four upgrades, rebirth for a x1.5 coin boost, and darts** to pop nearby balloons. A popped player parachutes down and drops coins.
+- **Six bots** keep a solo server busy.
+- **Seen in Studio by its session:**
+  - Rising and earning; buying upgrades.
+  - Getting popped by a bot.
+  - All five layers.
+  - Rebirth and sound effects.
+  - Screenshots are in `balloon-rush/docs/screens/`.
+- **I reran its checks myself:** everything compiles, the rules tests pass, and 5 of 5 server scenarios pass.
+- **Not yet:** music, game passes (ids are 0 until you create them), a phone, two real players. It's local only, not on Roblox.
+- Its own write-up is at the top of `balloon-rush/docs/PROGRESS.md`.
 
 ## Not done / blocked
 - A 20–30 second gameplay video with a bot getting cut. Two scripted attempts failed, so it is easier if you play and record it.
