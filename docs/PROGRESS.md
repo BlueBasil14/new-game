@@ -728,3 +728,10 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
 ## 2026-12-12 Store thumbnails v1 and cloud place synced (day batch)
 - **Thumbnails:** `marketing/thumbnails/thumb_1_close_the_loop.png`, `thumb_2_take_the_map.png` and `thumb_3_cut_their_trail.png`. Each is 1920x1080, made from real Studio frames with a cream/navy caption and a yellow "TURF LOOP" mark (`make_thumbs.py` rebuilds them). The runners are small in all three. Not uploaded: the owner chooses between these and the November cartoon art.
 - **Cloud place TurfLoop Main** (80441552680451): the current tree was loaded with `studio_export` and saved as **version 15**. One solo play showed 8 bots and turf drawing, with only the known noise in Output. **Not published.**
+
+## 2026-12-12 Store thumbnails v2: close-up hero shots (day batch)
+- `marketing/thumbnails/thumb_4_hero_run.png` ("LOOP IT. OWN IT."): the owner's own runner, close up, with a glowing loop trail behind it.
+- `thumb_5_hero_turf.png` ("CLAIM YOUR TURF!"): the same runner standing on a fresh capture.
+- Raw frames are `hero_run_v2.jpg` and `hero_turf_v2.jpg`. The runner is about 5x bigger on screen than in v1, which fixes v1's main weakness.
+- **Recommendation for the store:** thumb_4 first, then thumb_1 and thumb_2. Thumb_3 shows a friend's avatar, so ask that friend first or leave it out.
+- **Test-harness oddity, not a player bug as far as seen:** when the server drives the player's character with `Humanoid:MoveTo`, the client copy of the character sometimes stops (client at one spot, server at another, no warnings in Output). Real players move with their own input, so this path is test-only. Watch for it in the two-account test anyway: any client/server position split there would be a real bug.

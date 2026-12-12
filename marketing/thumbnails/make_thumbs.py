@@ -11,6 +11,8 @@ SHOTS = [  # (raw frame, caption, output)
     ("loop_closing_v1.jpg", "CLOSE THE LOOP!", "thumb_1_close_the_loop.png"),
     ("staged_wide_v1.jpg", "TAKE THE WHOLE MAP!", "thumb_2_take_the_map.png"),
     ("staged_cut_v1.jpg", "CUT THEIR TRAIL!", "thumb_3_cut_their_trail.png"),
+    ("hero_run_v2.jpg", "LOOP IT. OWN IT.", "thumb_4_hero_run.png"),
+    ("hero_turf_v2.jpg", "CLAIM YOUR TURF!", "thumb_5_hero_turf.png"),
 ]
 
 
