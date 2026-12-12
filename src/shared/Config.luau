@@ -84,6 +84,11 @@ Config.CaptureHud = {
 -- Phone HUD: below Height px of viewport the menu rail becomes a Cols x Rows grid of icon buttons
 -- (Cell = fraction of screen height, Gap px) with the Sky Chest button under it, clear of the thumbstick.
 Config.PhoneHud = { Height = 560, Cell = 0.105, Gap = 4, Cols = 3, Rows = 3, ChestHeight = 0.8 }
+-- On compact screens: Touch = smallest side in px of the Invite/2x Speed/Dash/Skip buttons (one row above the jump button);
+-- the Play & collect bar is CollectWidth of the screen wide, centred at CollectX, so it clears Roblox's thumbstick zone (left 40%).
+Config.PhoneHud.Touch = 44
+Config.PhoneHud.CollectWidth = 0.42
+Config.PhoneHud.CollectX = 0.61
 
 -- WallFade: local transparency of the south wall when it hides the runner; WallFadeMargin: studs over which it fades in.
 Config.Camera = { Pitch = 55, MinDistance = 45, MaxDistance = 70, FieldOfView = 70, WallFade = 0.85, WallFadeMargin = 6 }

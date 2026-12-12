@@ -272,6 +272,7 @@ local HEADER_PX = 30
 local BANNER_PX = 44
 local SCROLLBAR_PX = 8
 local MIN_CARD_PX = 150 -- cards per row = as many as fit at this width, at least 3 (phones)
+local MAX_CARD_VIEW = 0.78 -- card height at most this share of the visible shop area, so on phones the price row shows under the Featured banner
 local PULSE_SECONDS = 1.5
 local REBIRTH_CONFIRM_SECONDS = 3
 local DEATH_GUARD_SECONDS = 0.5
@@ -1033,7 +1034,7 @@ local function buildShop(): PanelEntry
 		end
 		local cols = math.max(3, math.floor((w + CARD_GAP_PX) / (MIN_CARD_PX + CARD_GAP_PX)))
 		local cellW = math.floor((w - CARD_GAP_PX * (cols - 1)) / cols)
-		local cellH = math.floor(cellW * CARD_HEIGHT_PER_WIDTH)
+		local cellH = math.floor(math.min(cellW * CARD_HEIGHT_PER_WIDTH, scroller.AbsoluteSize.Y * MAX_CARD_VIEW))
 		for _, g in grids do
 			g.frame.Size = UDim2.new(0, w, 0, g.frame.Size.Y.Offset)
 			g.layout.CellSize = UDim2.fromOffset(cellW, cellH)

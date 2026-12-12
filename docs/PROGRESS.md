@@ -633,3 +633,17 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
 - **Render:** 82.8 min on the RTX 4070, about 27 s per frame. The background Blender needs `gpu_render.py`, or it falls back to the CPU (about 4x slower).
 - **Weak spots:** the screen colours are paler than the reference, the windows read as flat peach panels, there is little glass reflection, and the last frame still shows the bezel (the screen fills about 90% of the width).
 - **Verdict:** usable for one or two hero hooks after a colour and window fix. It is not worth it for every short. Owner has not seen it yet.
+
+## 2026-12-12 Phone pass, part two: touch targets, Play & collect bar, shop cards (nightly batch)
+- **Buttons by the minimap** (Invite, 2x Speed, Dash, Skip Music): on screens shorter than 560 px they are now at least 44 px (were 33 and 25) and sit in one row left of the minimap's top, so none of them is in Roblox's jump-button corner. Taller screens keep the old layout. `Config.PhoneHud.Touch`.
+- **Play & collect bar**: it was 397 px wide from x 176, which runs into Roblox's thumbstick zone (left 40% of the screen, lower two thirds). On short screens it is now 0.42 of the width, centred at 0.61 (`Config.PhoneHud.CollectWidth`, `CollectX`). The thumbstick zone figure comes from Roblox's default player scripts, not from a touch device.
+- **Shop cards**: at 750x381 each card was 222 px tall in a 250 px window, so the price buttons started off-screen. Card height is now capped at 0.78 of the visible shop area (`MAX_CARD_VIEW` in `PanelController.luau`); cards are 195 px and the price shows on the first view.
+- **Seen in Studio** (scratch build of this tree, solo, viewport read inside play as 750x381):
+  - Buttons at y 179 (GUI space), 44x44 each, x 481–675; bar at x 300–615, 315x72, text readable.
+  - Shop Featured and Passes tabs: before the fix the price row was cut off; after it, "320 gems" and "9,600 coins" show in full.
+  - Daily panel fits as it was, no change needed.
+  - Desktop view (1537x838) unchanged: buttons 73/54 px in the old two-row layout, bar 780x150, shop cards 162x230.
+  - Output: only the known noise, plus `MeshContentProvider ... could not fetch` three times in one run (most likely a friend's avatar item; not in `src/`).
+- **Not checked:** a real touch device or the touch emulator (desktop control not approved at night), so the jump button and thumbstick positions are from Roblox's default layout, not seen.
+- **Open bug, queue 7 (`No asset content representation`):** not reproduced. The star, energy and coin ids are plain Image assets (type 1), preload with status Success, and two play sessions with bot captures plus a forced capture logged no such line. Most likely it was a short-lived problem right after upload. Leave it closed unless it comes back.
+- Checks: specs pass, xref 0, headless 19/19.

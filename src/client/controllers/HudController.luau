@@ -97,6 +97,17 @@ local MINI_BLOCK_EVERY = 5 -- dot periods per block refresh (2 Hz)
 local INVITE_SIZE = 0.55 -- invite button side as a fraction of the minimap side
 local INVITE_GAP = 6 -- px between the invite button and the minimap
 
+-- Sides of the Invite/2x Speed buttons and of the Skip/Dash buttons. On compact (phone-height) screens all four are
+-- at least Config.PhoneHud.Touch px and sit in one row left of the minimap's top, above Roblox's jump button.
+local function passSizes(side: number): (number, number, boolean)
+	local size = math.floor(side * INVITE_SIZE)
+	if UiKit.phoneLayout().compact then
+		size = math.max(size, Config.PhoneHud.Touch)
+		return size, size, true
+	end
+	return size, math.floor(size * 0.75), false
+end
+
 local theme = UiKit.theme
 local PANEL_BG = Color3.fromHex("FFF9EE")
 local INK = Color3.fromHex("202840")
@@ -907,7 +918,7 @@ local function buildInvite(gui: ScreenGui)
 	})
 	local function place()
 		local side = minimap.AbsoluteSize.Y
-		local size = math.floor(side * INVITE_SIZE)
+		local size = passSizes(side)
 		b.Size = UDim2.fromOffset(size, size)
 		b.Position = UDim2.new(minimap.Position.X.Scale, -minimap.AbsoluteSize.X - INVITE_GAP, minimap.Position.Y.Scale, -side)
 	end
@@ -971,8 +982,7 @@ local function buildPassButtons(gui: ScreenGui): (() -> ())
 
 	local function place()
 		local side = minimap.AbsoluteSize.Y
-		local size = math.floor(side * INVITE_SIZE)
-		local small = math.floor(side * INVITE_SIZE * 0.75)
+		local size, small, compact = passSizes(side)
 		local x = minimap.Position.X.Scale
 		local y = minimap.Position.Y.Scale
 		local left = -minimap.AbsoluteSize.X - INVITE_GAP
@@ -982,7 +992,9 @@ local function buildPassButtons(gui: ScreenGui): (() -> ())
 		glow.AnchorPoint = Vector2.new(1, 0)
 		glow.Position = UDim2.new(x, left - size - INVITE_GAP + 5, y, -side - 5)
 		skip.Size = UDim2.fromOffset(small, small)
-		skip.Position = UDim2.new(x, left, y, -side + size + INVITE_GAP)
+		skip.Position = if compact
+			then UDim2.new(x, left - 3 * (size + INVITE_GAP), y, -side)
+			else UDim2.new(x, left, y, -side + size + INVITE_GAP)
 	end
 	minimap:GetPropertyChangedSignal("AbsoluteSize"):Connect(place)
 	place()
@@ -1035,11 +1047,12 @@ local function buildDash(gui: ScreenGui)
 
 	local function place()
 		local side = minimap.AbsoluteSize.Y
-		local size = math.floor(side * INVITE_SIZE)
-		local small = math.floor(side * INVITE_SIZE * 0.75)
+		local size, small, compact = passSizes(side)
 		local left = -minimap.AbsoluteSize.X - INVITE_GAP
 		btn.Size = UDim2.fromOffset(small, small)
-		btn.Position = UDim2.new(minimap.Position.X.Scale, left - size - INVITE_GAP, minimap.Position.Y.Scale, -side + size + INVITE_GAP)
+		btn.Position = if compact
+			then UDim2.new(minimap.Position.X.Scale, left - 2 * (size + INVITE_GAP), minimap.Position.Y.Scale, -side)
+			else UDim2.new(minimap.Position.X.Scale, left - size - INVITE_GAP, minimap.Position.Y.Scale, -side + size + INVITE_GAP)
 	end
 	minimap:GetPropertyChangedSignal("AbsoluteSize"):Connect(place)
 	place()
