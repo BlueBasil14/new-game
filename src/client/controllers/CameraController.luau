@@ -25,6 +25,7 @@ local recMode = "game" -- "game" | "map" | "sky" | "free" (camera left where a t
 
 -- Studio-only recording cameras (Main.client binds the key). Hides every ScreenGui while not "game".
 local hiddenGuis: { ScreenGui } = {}
+local guiAdded: RBXScriptConnection? = nil
 function CameraController.setRecMode(mode: string)
 	if mode ~= "map" and mode ~= "sky" and mode ~= "free" then
 		mode = "game"
@@ -42,18 +43,27 @@ function CameraController.setRecMode(mode: string)
 		end
 	end
 	local gui = Players.LocalPlayer:FindFirstChildOfClass("PlayerGui")
+	local function hide(g: Instance)
+		if g:IsA("ScreenGui") and g.Enabled then
+			g.Enabled = false
+			table.insert(hiddenGuis, g)
+		end
+	end
 	if mode == "game" then
+		if guiAdded then
+			guiAdded:Disconnect()
+			guiAdded = nil
+		end
 		for _, g in hiddenGuis do
 			g.Enabled = true
 		end
 		table.clear(hiddenGuis)
-	elseif gui and #hiddenGuis == 0 then
+	elseif gui and not guiAdded then
 		for _, g in gui:GetChildren() do
-			if g:IsA("ScreenGui") and g.Enabled then
-				g.Enabled = false
-				table.insert(hiddenGuis, g)
-			end
+			hide(g)
 		end
+		-- Toasts and banners create their ScreenGui on first use; keep those out of the shot too.
+		guiAdded = gui.ChildAdded:Connect(hide)
 	end
 end
 

@@ -714,3 +714,13 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
 - **Phone toasts:** at phone height the toast column is 0.38 of the screen wide instead of 0.5 (`UiKit.toast`), so it should clear the Crowns chip. Seen working at desktop size (King toasts show as before). **Not seen at phone height.**
 - Noticed: a dotted loop-hint stays drawn inside the player's own turf (it looks like the onboarding path hint). Not investigated.
 - Checks: 52 files compile, specs pass, xref 0, headless 19/19.
+
+## 2026-12-12 King toast throttle, recording camera hides late pop-ups, loop shots (day batch)
+- **King toasts:** with bots near the 3% threshold the crown changed hands three times in a few seconds, stacking three "X is the King!" toasts. Toasts and the fanfare for *other* runners' crowns now show at most once every 15 s (`Config.Arena.KingToastGap`); your own crown always shows. Passes the checks. **Not seen live:** no crown change happened during the Studio run after the change.
+- **Recording cameras** (`rec` map/sky/free) now also hide ScreenGuis created after the camera switched on (toasts, banners). **Seen in Studio:** no toasts appeared in the shots taken after the fix.
+- **New shots** (`marketing/thumbnails/`, unstaged, real spawn, HUD hidden):
+  - `loop_closing_v1.jpg`: a red trail one step from closing, with the onboarding hint dots.
+  - `loop_fill_v1.jpg`: the area mid-fill right after closing.
+  - These match the checklist's thumbnail-1 brief (runner closing a loop on the grey floor) as raw frames; they have no text yet.
+- **Gameplay clip with a bot cut: not done.** In the take the runner stood still for about 13 s after `MoveTo` (cause not found), and the chased bot vanished within 1 s. `capture_realspeed_v1.mp4` (leave turf, steal blue turf, BIG CAPTURE, coins) is the best clip so far.
+- Checks: 52 files compile, specs pass, xref 0, headless 19/19.

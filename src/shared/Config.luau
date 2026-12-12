@@ -18,6 +18,7 @@ Config.Arena = {
 	LeaveNeutralDelay = 5,
 	KillerShare = 0.25, -- share of victim cells handed to the killer
 	KingMinShare = 0.03, -- share of map needed to be King
+	KingToastGap = 15, -- seconds between "X is the King!" toasts/fanfares for other runners (own crown always shows)
 	FullMapBonus = 5000,
 	TrailDangerRadius = 6, -- cells, client warning
 	SkyChestPickupCells = 2, -- a Sky Chest is picked up by an alive runner within this many cells of its landing cell

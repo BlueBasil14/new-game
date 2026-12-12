@@ -1977,6 +1977,7 @@ Config.Arena = {
 	LeaveNeutralDelay = 5,
 	KillerShare = 0.25, -- share of victim cells handed to the killer
 	KingMinShare = 0.03, -- share of map needed to be King
+	KingToastGap = 15, -- seconds between "X is the King!" toasts/fanfares for other runners (own crown always shows)
 	FullMapBonus = 5000,
 	TrailDangerRadius = 6, -- cells, client warning
 	SkyChestPickupCells = 2, -- a Sky Chest is picked up by an alive runner within this many cells of its landing cell
@@ -9684,6 +9685,7 @@ local recMode = "game" -- "game" | "map" | "sky" | "free" (camera left where a t
 
 -- Studio-only recording cameras (Main.client binds the key). Hides every ScreenGui while not "game".
 local hiddenGuis: { ScreenGui } = {}
+local guiAdded: RBXScriptConnection? = nil
 function CameraController.setRecMode(mode: string)
 	if mode ~= "map" and mode ~= "sky" and mode ~= "free" then
 		mode = "game"
@@ -9701,18 +9703,27 @@ function CameraController.setRecMode(mode: string)
 		end
 	end
 	local gui = Players.LocalPlayer:FindFirstChildOfClass("PlayerGui")
+	local function hide(g: Instance)
+		if g:IsA("ScreenGui") and g.Enabled then
+			g.Enabled = false
+			table.insert(hiddenGuis, g)
+		end
+	end
 	if mode == "game" then
+		if guiAdded then
+			guiAdded:Disconnect()
+			guiAdded = nil
+		end
 		for _, g in hiddenGuis do
 			g.Enabled = true
 		end
 		table.clear(hiddenGuis)
-	elseif gui and #hiddenGuis == 0 then
+	elseif gui and not guiAdded then
 		for _, g in gui:GetChildren() do
-			if g:IsA("ScreenGui") and g.Enabled then
-				g.Enabled = false
-				table.insert(hiddenGuis, g)
-			end
+			hide(g)
 		end
+		-- Toasts and banners create their ScreenGui on first use; keep those out of the shot too.
+		guiAdded = gui.ChildAdded:Connect(hide)
 	end
 end
 
@@ -9975,6 +9986,7 @@ local BAND_ROT = CFrame.Angles(0, 0, math.rad(90)) -- cylinder axis is X; stand 
 
 local CONFETTI_MIN_CELLS = Config.Income.CaptureBonus[1].MinCells
 local CFX = Config.CaptureFx
+local lastKingToast = -math.huge
 -- Particle art from the Arcade Commons set (no default Roblox sparkle texture).
 local BURST_TEXTURES = { ArcadeIcons.economy_star, ArcadeIcons.economy_energy, ArcadeIcons.gameplay_capture_loop, ArcadeIcons.economy_coin }
 local FLOOR = Config.Arena.FloorY
@@ -10833,7 +10845,10 @@ local function onEvent(ev: Types.ArenaEvent)
 		kingTarget = nil
 		kingResolveAt = 0
 		removeCrown()
-		if ev.id ~= 0 then
+		-- Bots trade the crown often near the threshold: announce other runners' crowns at most once per gap.
+		local now = os.clock()
+		if ev.id ~= 0 and (ev.id == myId or now - lastKingToast &gt;= Config.Arena.KingToastGap) then
+			lastKingToast = now
 			FeedbackController.play("crownFanfare")
 			local toast = FeedbackController.onToast
 			-- Someone else's crown is not worth covering an open panel's title bar.

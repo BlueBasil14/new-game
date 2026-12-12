@@ -70,6 +70,7 @@ local BAND_ROT = CFrame.Angles(0, 0, math.rad(90)) -- cylinder axis is X; stand 
 
 local CONFETTI_MIN_CELLS = Config.Income.CaptureBonus[1].MinCells
 local CFX = Config.CaptureFx
+local lastKingToast = -math.huge
 -- Particle art from the Arcade Commons set (no default Roblox sparkle texture).
 local BURST_TEXTURES = { ArcadeIcons.economy_star, ArcadeIcons.economy_energy, ArcadeIcons.gameplay_capture_loop, ArcadeIcons.economy_coin }
 local FLOOR = Config.Arena.FloorY
@@ -928,7 +929,10 @@ local function onEvent(ev: Types.ArenaEvent)
 		kingTarget = nil
 		kingResolveAt = 0
 		removeCrown()
-		if ev.id ~= 0 then
+		-- Bots trade the crown often near the threshold: announce other runners' crowns at most once per gap.
+		local now = os.clock()
+		if ev.id ~= 0 and (ev.id == myId or now - lastKingToast >= Config.Arena.KingToastGap) then
+			lastKingToast = now
 			FeedbackController.play("crownFanfare")
 			local toast = FeedbackController.onToast
 			-- Someone else's crown is not worth covering an open panel's title bar.
