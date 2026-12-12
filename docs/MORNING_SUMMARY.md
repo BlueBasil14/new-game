@@ -41,7 +41,7 @@ Two overnight batches ran: the first from about 00:15 to 01:30, the second from 
 
 ## Pro usage
 - Start of second batch: 5-hour window 20%, weekly 3%.
-- End: 5-hour window about 29%, weekly 3%.
+- End: 5-hour window 28%, weekly 3%.
 - **Far behind pace.** The week resets Thursday 5 AM and should be near 28% by now; it is at 3%. Spare budget is being lost. Run a batch in every free window today and tomorrow, or give the overnight batch bigger jobs.
 
 ## Next lead tasks
