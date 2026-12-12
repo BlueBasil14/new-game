@@ -724,3 +724,7 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
   - These match the checklist's thumbnail-1 brief (runner closing a loop on the grey floor) as raw frames; they have no text yet.
 - **Gameplay clip with a bot cut: not done.** In the take the runner stood still for about 13 s after `MoveTo` (cause not found), and the chased bot vanished within 1 s. `capture_realspeed_v1.mp4` (leave turf, steal blue turf, BIG CAPTURE, coins) is the best clip so far.
 - Checks: 52 files compile, specs pass, xref 0, headless 19/19.
+
+## 2026-12-12 Store thumbnails v1 and cloud place synced (day batch)
+- **Thumbnails:** `marketing/thumbnails/thumb_1_close_the_loop.png`, `thumb_2_take_the_map.png` and `thumb_3_cut_their_trail.png`. Each is 1920x1080, made from real Studio frames with a cream/navy caption and a yellow "TURF LOOP" mark (`make_thumbs.py` rebuilds them). The runners are small in all three. Not uploaded: the owner chooses between these and the November cartoon art.
+- **Cloud place TurfLoop Main** (80441552680451): the current tree was loaded with `studio_export` and saved as **version 15**. One solo play showed 8 bots and turf drawing, with only the known noise in Output. **Not published.**
