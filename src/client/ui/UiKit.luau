@@ -475,9 +475,12 @@ function UiKit.toast(text: string, color: Color3?)
 		local limit = Instance.new("UISizeConstraint")
 		limit.MaxSize = Vector2.new(480, 10000)
 		limit.Parent = holder
-		-- Phone height: narrower so toasts clear the Crowns chip on the right.
+		-- Phone height: narrower and nudged right, into the gap between the wallet chips (left)
+		-- and the Top runners board (right). Seen at 662x381: column 253-505 px, chip ends at 238.
 		UiKit.onLayoutChange(function()
-			holder.Size = UDim2.fromScale(if UiKit.phoneLayout().compact then 0.38 else 0.5, 0.3)
+			local compact = UiKit.phoneLayout().compact
+			holder.Size = UDim2.fromScale(if compact then 0.38 else 0.5, 0.3)
+			holder.Position = UDim2.fromScale(if compact then 0.575 else 0.5, 0.19)
 		end)
 		toastHolder = holder
 	end

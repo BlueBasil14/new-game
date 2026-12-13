@@ -750,3 +750,13 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
 
 ## 2026-12-12 Cloud place re-synced: v16 (not published)
 - TurfLoop Main now matches the tree after the New Year update (`NewYear.Start` = 0 in the place, so the update stays hidden). One solo play: 9 bots, turf drawing, known noise only (plus Roblox's own TexturePack rate limit for avatar textures). Saved as **version 16**. Not published.
+
+## 2026-12-13 Tutorial loop guide closes; phone pop-ups clear the Crowns chip (nightly batch)
+- **Tutorial guide bug:** the first-run dotted guide was a U shape (+X 5, +Z 4, -X 5 cells) that ended 2 cells outside the 5x5 start patch, so a new player who followed the dots exactly never closed a loop. It is now a closed rectangle back to where the player stood (4 legs, 16 dots; `TutorialController` `LEGS`). The start point is always inside the player's turf because the guide is only placed while they have no trail.
+  - **Seen in Studio** (scratch build, solo): 16 dots drawn as a rectangle; walking the four corners with `Humanoid:MoveTo` claimed the rectangle (turf 0.1% → 0.2%, coins 5 → 136) and the guide removed itself after the claim.
+  - This also explains the 2026-12-12 note about dots "inside the player's own turf": the first legs start from the player's spot, so they always begin inside the turf. In Studio the guide shows every session because the in-memory store forgets `tutorialDone`.
+- **Phone pop-ups:** at 662x381 the 0.38-wide toast column (x 205–457) still covered the right end of the Crowns chip (ends at x 238). On compact layouts it is now centred at 0.575 of the width (`UiKit.toast`): column x 255–506, clear of the chip and of the Top runners board (starts about x 520). Desktop is unchanged (centre 0.5, width 0.5).
+  - **Seen in Studio** at a 662x381 viewport with two toasts refreshed in a loop: both readable, nothing covered.
+  - Not checked: other phone widths (e.g. 844x390) and a real phone.
+- Output: known noise only (DataStore, analytics, 203785492).
+- Checks: 52 files compile, specs pass, xref 0, headless 19/19.

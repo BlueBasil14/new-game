@@ -15,7 +15,6 @@ local TweenService = game:GetService("TweenService")
 
 local TutorialController = {}
 
-local DOT_COUNT = 12
 local DOT_STEP = 0.15
 local DOT_SIZE = 1.2
 local DOT_SIZE_ACTIVE = 2
@@ -26,8 +25,10 @@ local UPGRADE_TIMEOUT = 45
 local POLL = 0.2
 local HAND_GAP = 6 -- px between the rail button and the hand
 local RING_THICKNESS = 6
--- Three legs in cells: +X 5, +Z 4, -X 5; four dots per leg.
-local LEGS = { Vector2.new(5, 0), Vector2.new(0, 4), Vector2.new(-5, 0) }
+-- A closed rectangle in cells that ends where the player stands (always inside their own turf,
+-- since the guide is only placed while they have no trail): following the dots closes a loop.
+local LEGS = { Vector2.new(5, 0), Vector2.new(0, 4), Vector2.new(-5, 0), Vector2.new(0, -4) }
+local DOT_COUNT = #LEGS * 4 -- four dots per leg
 
 local function getRoot(): BasePart?
 	local character = Players.LocalPlayer.Character
