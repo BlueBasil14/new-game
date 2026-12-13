@@ -760,3 +760,10 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
   - Not checked: other phone widths (e.g. 844x390) and a real phone.
 - Output: known noise only (DataStore, analytics, 203785492).
 - Checks: 52 files compile, specs pass, xref 0, headless 19/19.
+
+## 2026-12-13 Store icon drafts on the grey floor (ship plan week 2, checklist D)
+- `marketing/thumbnails/icon_1_logo.png` (512x512): the owner's runner on the grey floor with the glowing red loop trail behind it, "TURF LOOP" in the thumbnails' yellow/navy lettering on top.
+- `icon_2_clean.png` (512x512): a tighter crop of the same frame with no text, for comparison at Roblox's small icon sizes.
+- Both are cut from the real Studio frame `hero_run_v2.jpg`, so the icon matches the first minute of play (checklist D). `make_thumbs.py` now also writes the icons; rerunning it left the five thumbnails byte-identical.
+- Weakness: the runner is small (about 120 px of 512), so at the home-page size the trail reads more than the character. A staged close-up with a bigger runner would be the next step if the owner wants one.
+- Not uploaded: the owner picks and uploads (the 2026-11-15 AI icon in `assets/arcade-commons/launch/` shows the old cyan/red floor).

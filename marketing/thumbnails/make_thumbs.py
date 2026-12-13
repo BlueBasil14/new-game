@@ -36,6 +36,26 @@ def make(src, caption, out):
     return out
 
 
+def make_icon(src, box, out, title):
+    # 512x512 store icon: square crop around the runner and its loop trail, optional logo on top.
+    im = Image.open(HERE / src).convert("RGB").crop(box).resize((512, 512), Image.LANCZOS)
+    im = ImageEnhance.Color(im).enhance(1.2)
+    if title:
+        d = ImageDraw.Draw(im)
+        text(d, (256, 18), "TURF", 120, YELLOW, "mt")
+        text(d, (256, 128), "LOOP", 120, YELLOW, "mt")
+    im.save(HERE / out)
+    return out
+
+
+ICONS = [  # crop box keeps the trail's far corner and the runner; logo-free variant for Roblox's small sizes
+    ("hero_run_v2.jpg", (400, 146, 1200, 946), "icon_1_logo.png", True),
+    ("hero_run_v2.jpg", (560, 266, 1240, 946), "icon_2_clean.png", False),
+]
+
+
 if __name__ == "__main__":
     for s in SHOTS:
         print("wrote", make(*s))
+    for i in ICONS:
+        print("wrote", make_icon(*i))
