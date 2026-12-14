@@ -767,3 +767,15 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
 - Both are cut from the real Studio frame `hero_run_v2.jpg`, so the icon matches the first minute of play (checklist D). `make_thumbs.py` now also writes the icons; rerunning it left the five thumbnails byte-identical.
 - Weakness: the runner is small (about 120 px of 512), so at the home-page size the trail reads more than the character. A staged close-up with a bigger runner would be the next step if the owner wants one.
 - Not uploaded: the owner picks and uploads (the 2026-11-15 AI icon in `assets/arcade-commons/launch/` shows the old cyan/red floor).
+
+## 2026-12-14 Wider-phone check (844x390) and cloud place v17 (nightly batch)
+- **Phone check at 844x390** (scratch build, solo, viewport read inside play as 844x390). **Seen in Studio:**
+  - HUD: wallet chips, 3x3 rail, Sky Chest, Dash/Skip/2x/Invite buttons, Play & collect bar and minimap all fit with nothing covered.
+  - Pop-ups: two toasts at once sit at x 325–646, clear of the Crowns chip (ends about x 298) and the Top runners board (starts about x 663).
+  - Shop: fits; the Turf Pass banner wraps to two lines but stays readable. Toasts draw over an open panel (they cover the tab row for a few seconds); left as is.
+  - Daily panel: all 7 days, streak line and Claim button fit.
+  - BIG CAPTURE banner: fits, readable.
+  - Not checked: a real phone, a real touch device.
+- **Cloud place TurfLoop Main saved as version 17** with the current tree (Dec 13 tutorial loop and phone toast fixes; `NewYear.Start` still 0). One solo play: 9 bots, turf and tutorial guide drawn, known noise only. **Not published.**
+- **Trap found and fixed:** `tools/studio_export.py` exports `build/TurfLoop.rbxlx`, which is another session's file and was a day old (no Dec 13 toast fix). The first load into the cloud place had stale code; caught by checking the loaded `UiKit` source, redone from a fresh scratch build before saving. The script now takes `--from <file>`; `docs/STUDIO.md` says to use it.
+- Checks: 52 files compile, specs pass, xref 0, headless 19/19.

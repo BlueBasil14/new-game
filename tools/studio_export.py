@@ -5,6 +5,7 @@ game:GetObjects("rbxasset://turfloop_sync.rbxmx"). See docs/STUDIO.md.
     py tools/studio_export.py            # Shared, Server, Client
     py tools/studio_export.py --sounds   # also SoundService.RBLXEssentials (first load of an empty place)
     py tools/studio_export.py --clean    # delete the exported file again
+    py tools/studio_export.py --from X.rbxlx   # export from your own build instead of build/TurfLoop.rbxlx
 """
 import glob
 import os
@@ -33,7 +34,9 @@ def main():
                 os.remove(path)
                 print("removed", path)
         return
-    root = ET.parse(os.path.join(ROOT, "build", "TurfLoop.rbxlx")).getroot()
+    src = sys.argv[sys.argv.index("--from") + 1] if "--from" in sys.argv else os.path.join(ROOT, "build", "TurfLoop.rbxlx")
+    print("from", src)
+    root = ET.parse(src).getroot()
     want = {}
 
     def walk(item, path):

@@ -41,7 +41,8 @@ Paid Sky Chest spin, strength of 2x Speed, bot tag, Starter Pack repeats, week-t
 11. Open lead tasks:
     - A 20–30 s gameplay video with a bot cut. Two scripted takes failed: server-driven `MoveTo` desyncs the client copy, and the client-driven take hit the wall. A person playing and recording is the easier route.
     - Phone-height check of the narrower toasts (needs the device emulator).
-    - Before Dec 19, re-sync the cloud place if code changed after v16.
+    - Cloud place re-synced as v17 on 2026-12-14 (includes the Dec 13 fixes). Re-sync again before Dec 19 only if code changes.
+    - Phone check at 844x390 done 2026-12-14 (seen in Studio).
 
 ## 6. Where the code and the design disagree (code is right unless the owner says otherwise)
 - GDD G4.4 "no purchase affects speed" and "no paid random items": the 2x Speed pass and the paid Sky Chest spin exist on the owner's and another session's initiative.
