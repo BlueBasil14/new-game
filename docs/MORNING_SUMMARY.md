@@ -1,33 +1,30 @@
-# Morning summary, Sunday 2026-12-13 (overnight batch)
+# Morning summary, Monday 2026-12-14 (overnight batch, ran late morning)
 
 Everything is saved and pushed. Nothing was published or uploaded.
 
 ## What got done
-1. **Fixed the first-minute tutorial.** New players see a dotted path showing them where to run. The path ended two steps outside their own colour, so a player who followed it exactly never captured anything. It now makes a full loop back to where they started. *Seen working in Studio:* following the dots captured the rectangle, paid coins, and the dots went away.
-2. **Phone pop-ups no longer cover the Crowns counter.** On a phone-sized screen, messages like "X is the King!" covered the right end of the Crowns counter. They now sit in the gap between the counters and the Top runners board. *Seen in Studio at phone size.* Not checked on a real phone or other phone widths.
-3. **Two store icon drafts** in `marketing/thumbnails/`, both made from a real game picture on the grey floor:
-   - `icon_1_logo.png`: your runner with the glowing loop trail and a big yellow "TURF LOOP" logo. My pick.
-   - `icon_2_clean.png`: a closer view with no text.
-   - The runner is fairly small in both. If you want a bigger character, say so and I'll set up a close-up shot.
+1. **Checked the game on a wider phone screen** (the size of most newer phones). The buttons, coin counters, pop-up messages, shop, daily reward and the BIG CAPTURE banner all fit, and nothing covers anything else. *Seen in Studio at phone size.* Not checked on a real phone.
+2. **Your Roblox place now has the latest fixes** (the tutorial loop and the phone pop-ups from Saturday night). Saved as version 17. One test play showed 9 bots and normal turf. **Not published:** players see it only when you publish.
+3. **Fixed a trap in our copying tool.** It was quietly copying a day-old version of the game into your place. I caught it before saving and changed the tool so this can't slip through again.
 
 ## Broken or blocked
 - Nothing is broken. All checks pass.
-- The 20–30 second gameplay video with a bot getting cut is still not done. Scripted takes keep failing, so it is easier if you play and record it.
-- I didn't do the test with two players. It needs control of your screen, which isn't allowed overnight.
+- Small thing noticed: if a message like "X is the King!" pops up while the shop is open, it covers the shop's tabs for a few seconds. I left it alone.
+- Still blocked: the 20–30 second gameplay video with a bot getting cut. It is easier if you play and record it.
+- The two-player test needs control of your screen, which isn't allowed overnight.
 
 ## Your to-dos (this week first)
-1. Creator Dashboard: check pass and product prices (2x Speed should be 399). Create the **Fast Dash** pass (149) and send me its id.
-2. Play 10 minutes with sound on and watch `marketing/thumbnails/capture_realspeed_v1.mp4`. Say what feels wrong.
-3. Two-player test with a friend.
-4. Go-ahead for one real 9-Robux Skip Music purchase on a private server.
-5. Next week: pick and upload the icon and thumbnails, then paste the description from `docs/STORE_PAGE.md`. Fill in the Maturity questionnaire and declare the paid random items. Set devices, 16 players and private servers on. **Publish Friday Dec 19** and post the launch codes.
+1. Pick and upload the icon and thumbnails (my picks: `marketing/thumbnails/icon_1_logo.png` and `thumb_4_hero_run.png`), then paste the description from `docs/STORE_PAGE.md`.
+2. Fill in the Maturity questionnaire (say yes to paid random items). Set devices, 16 players and private servers on.
+3. **Publish Friday Dec 19** and post the launch codes (PAPERIO, NEONRUSH, KINGME, BIGLOOP) with the first shorts.
+4. Left over from last week: check pass prices on the Creator Dashboard (2x Speed should be 399), create the **Fast Dash** pass (149) and send me its id, play 10 minutes with sound on, a two-player test with a friend, and a go-ahead for one real 9-Robux test purchase.
 
 ## Pro usage
-- 5-hour window: 2% at start, 9% at end.
-- Weekly: 11% at start and 11% at end.
-- **The week is well behind pace.** It is three days into the week (it resets Thursday 5 AM), so it should be near 40%. About 89% is left for four days, roughly 22% a day. Extra batches today and tomorrow would use it.
+- 5-hour window: 2% at start, 16% at end.
+- Weekly: 12% at start, 13% at end.
+- **The week is far behind pace.** It resets Thursday 5 AM; by now it should be near 55%. About 87% is left for under three days, so extra batches today and tomorrow would use it rather than lose it.
 
 ## Next lead tasks
-1. Re-sync the cloud place (TurfLoop Main) with tonight's fixes before Dec 19. It is still on version 16.
-2. Check the pop-ups and buttons at a second phone size (a wider phone, 844x390).
-3. A bigger-runner close-up for the icon if you want one, and help recording the gameplay video.
+1. Help with the gameplay video, or a close-up shot with a bigger runner for the icon if you want one.
+2. Once you publish: watch the first players' errors and numbers, and fix fast.
+3. Re-save your place before Friday only if more code changes.
