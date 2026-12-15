@@ -788,3 +788,15 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
 - **Seen in Studio:** yes, plus contact sheets of every take and a still of the cut frame.
 - **Caveats:** the runners in the clips wear the owner's friends' avatars (bots copy friends in Studio), so ask those friends or prefer a take where faces can't be made out; no HUD (recording camera hides it); the audio is quiet (mean about -30 dB) and nobody has listened to it.
 - Not uploaded anywhere.
+
+## 2026-12-15 Store icon close-ups, v3 (nightly batch, ship plan week 2)
+- **New frames** (Studio, scratch build, solo, 1453x817): the owner's runner walked out with server `MoveTo` and filmed by a close follow camera.
+  - `marketing/thumbnails/hero_close_v3a.jpg`: runner laying a glowing red/pink trail across a rival's blue turf.
+  - `hero_close_v3b.jpg`: runner facing the camera on a big red area it just stole from blue.
+- **New icons** (512x512, `make_thumbs.py`; the older thumbnails and icons came out byte-identical):
+  - `icon_3_logo_close.png`: TURF LOOP logo over the v3b frame. **Recommended.**
+  - `icon_4_clean_close.png`: v3b, no text; the runner fills about half the height, so it reads at small sizes.
+  - `icon_5_trail_close.png`: v3a, runner plus trail, no text.
+  - The runner is about 2x bigger than in icon_1/icon_2 (the weakness noted on 2026-12-13).
+- **Seen in Studio:** yes (the frames are Studio screenshots). Output: known noise only. Not uploaded.
+- The pop-ups covering the shop tabs (2026-12-14 note) were looked at and left alone: the shop fills almost the whole phone height, so there is no free spot to move them to, and they last about 2.5 s.

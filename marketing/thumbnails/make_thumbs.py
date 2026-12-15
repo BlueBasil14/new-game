@@ -51,6 +51,10 @@ def make_icon(src, box, out, title):
 ICONS = [  # crop box keeps the trail's far corner and the runner; logo-free variant for Roblox's small sizes
     ("hero_run_v2.jpg", (400, 146, 1200, 946), "icon_1_logo.png", True),
     ("hero_run_v2.jpg", (560, 266, 1240, 946), "icon_2_clean.png", False),
+    # 2026-12-15 close-ups: runner 3-5x bigger in the frame than v2
+    ("hero_close_v3b.jpg", (430, 0, 1030, 600), "icon_3_logo_close.png", True),
+    ("hero_close_v3b.jpg", (480, 250, 980, 750), "icon_4_clean_close.png", False),
+    ("hero_close_v3a.jpg", (450, 160, 950, 660), "icon_5_trail_close.png", False),
 ]
 
 
