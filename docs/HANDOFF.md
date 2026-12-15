@@ -39,7 +39,8 @@ Paid Sky Chest spin, strength of 2x Speed, bot tag, Starter Pack repeats, week-t
     - Staging hooks: server `DebugStage`, client `rec free`.
     - King toasts throttled.
 11. Open lead tasks:
-    - A 20–30 s gameplay video with a bot cut. Two scripted takes failed: server-driven `MoveTo` desyncs the client copy, and the client-driven take hit the wall. A person playing and recording is the easier route.
+    - ~~A 20–30 s gameplay video with a bot cut.~~ Done 2026-12-15: `marketing/thumbnails/gameplay_bot_cut_v1.mp4` (follow camera on free-running bots, cut at about 14 s). Bots wear friends' avatars, so the owner checks before uploading.
+    - Icon close-ups v3 done 2026-12-15 (`icon_3_logo_close.png` recommended).
     - Phone-height check of the narrower toasts (needs the device emulator).
     - Cloud place re-synced as v17 on 2026-12-14 (includes the Dec 13 fixes). Re-sync again before Dec 19 only if code changes.
     - Phone check at 844x390 done 2026-12-14 (seen in Studio).
