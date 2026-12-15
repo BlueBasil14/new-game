@@ -779,3 +779,12 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
 - **Cloud place TurfLoop Main saved as version 17** with the current tree (Dec 13 tutorial loop and phone toast fixes; `NewYear.Start` still 0). One solo play: 9 bots, turf and tutorial guide drawn, known noise only. **Not published.**
 - **Trap found and fixed:** `tools/studio_export.py` exports `build/TurfLoop.rbxlx`, which is another session's file and was a day old (no Dec 13 toast fix). The first load into the cloud place had stale code; caught by checking the loaded `UiKit` source, redone from a fresh scratch build before saving. The script now takes `--from <file>`; `docs/STUDIO.md` says to use it.
 - Checks: 52 files compile, specs pass, xref 0, headless 19/19.
+
+## 2026-12-15 Gameplay clips with a bot cut (nightly batch, ship plan week 2)
+- **Done:** two 30 s 1920x1080 clips with game sound, both in `marketing/thumbnails/`:
+  - `gameplay_bot_cut_v1.mp4` (recommended): close follow camera on the King's bot (yellow beam). It draws several loops that fill in green, and at about 14 s it runs over a rival's trail: the rival pops apart. Coral and blue turf at the edges.
+  - `gameplay_bot_cut_wide_v1.mp4`: farther camera on purple turf. At about 12 s a pink-trail bot is cut by the blue bot, which then closes a big loop. Runners are small.
+- **How it was made** (no game code changed): solo play on a scratch build, recording camera in `free` mode, and a test-only client script that follows whichever two bots are closest and logs every `cut` event, so takes with an on-screen cut can be picked out. Studio's recorder stops at 30 s. 3 takes, 4 cuts with the followed bot in 2 of them. This replaces the failed `MoveTo` approach from 2026-12-12: the bots play on their own, nothing is driven.
+- **Seen in Studio:** yes, plus contact sheets of every take and a still of the cut frame.
+- **Caveats:** the runners in the clips wear the owner's friends' avatars (bots copy friends in Studio), so ask those friends or prefer a take where faces can't be made out; no HUD (recording camera hides it); the audio is quiet (mean about -30 dB) and nobody has listened to it.
+- Not uploaded anywhere.
