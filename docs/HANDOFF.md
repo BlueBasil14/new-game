@@ -42,7 +42,7 @@ Paid Sky Chest spin, strength of 2x Speed, bot tag, Starter Pack repeats, week-t
     - ~~A 20–30 s gameplay video with a bot cut.~~ Done 2026-12-15: `marketing/thumbnails/gameplay_bot_cut_v1.mp4` (follow camera on free-running bots, cut at about 14 s). Bots wear friends' avatars, so the owner checks before uploading.
     - Icon close-ups v3 done 2026-12-15 (`icon_3_logo_close.png` recommended).
     - Phone-height check of the narrower toasts (needs the device emulator).
-    - Cloud place re-synced as v18 on 2026-12-16 (includes the spawn-off-the-wall fix). Re-sync again before Dec 19 only if code changes.
+    - Cloud place re-synced as v19 on 2026-12-17 (spawn fix + Christmas skins and trails, seen in Studio). Re-sync again before Dec 19 only if code changes.
     - Solo death/Reset/wall pass done 2026-12-16 (queue 1, seen in Studio). Still open: two-player test (queue 4, needs desktop control for Studio's Server & Clients mode).
     - Phone check at 844x390 done 2026-12-14 (seen in Studio).
 

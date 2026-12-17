@@ -833,3 +833,8 @@ Owner asked for Christmas skins ("Blender is open").
 - **New Studio-only hook** `Server.Main.DebugGrantItem` (inside the existing `IsStudio()` block, never created live): granting items from `execute_luau` by requiring `ShopService` silently fails, because plugin code gets its own module copies. Noted in `docs/STUDIO.md`.
 - Output: known noise, plus `No asset content representation` for the **stars** pattern image (`Config.ShopArt.Patterns.stars`). `PreloadAsync` also reports Failure for dots, checker, hex and waves, yet those patterns visibly render in the shop. Same family as hand-off queue 7; cause still unknown, nothing a player sees.
 - Checks: 52 files compile, specs pass, xref 0, headless 19/19.
+
+## 2026-12-17 Cloud place re-synced: v19 (not published, nightly batch)
+- TurfLoop Main now matches commit 6d112a1: spawn edge margin, the Christmas skins and trails, the Studio-only item hook. Checked in the loaded source: `jolly_holly` in Catalog, `SpawnEdgeMargin = 6`, `NewYear.Start` still 0.
+- Exported from a fresh `build_place` file (`--from`), not from `build/TurfLoop.rbxlx`.
+- One solo play: 9 bots plus the player, known noise only. Saved as **version 19**. Not published. The Winter Wonderland biome is not in it as a shop item (props still not uploaded).
