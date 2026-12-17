@@ -46,6 +46,8 @@ local S = {
 	timeFormat = "%d:%02d",
 	claimed = "OK",
 	rewardClaimed = "Reward claimed",
+	menu = "Menu", -- phone-height screens: one button that opens the rail
+	menuIcon = "core_inventory",
 	rail = {
 		{ panel = "Pass", text = "Pass" }, -- Turf Pass; shown only while a season is open
 		{ panel = "Shop", text = "Shop" },
@@ -116,6 +118,8 @@ local LILAC = Color3.fromHex("C9B7FF")
 
 local started = false
 local railButtons: { [string]: TextButton } = {}
+local menuButton: TextButton? = nil -- phone-height screens only (hidden elsewhere)
+local menuOpen = false
 
 local function formatTime(seconds: number): string
 	seconds = math.max(0, math.floor(seconds))
@@ -567,7 +571,65 @@ local function buildRail(gui: ScreenGui): (() -> ())
 	grid.SortOrder = Enum.SortOrder.LayoutOrder
 	grid.FillDirectionMaxCells = Config.PhoneHud.Cols
 
+	-- Red notification dot in a button's top-right corner.
+	local function redDot(parent: GuiObject): Frame
+		local dot = UiKit.frame({
+			Name = "Dot",
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.94, 0.08),
+			Size = UDim2.fromScale(0.2, 0.2),
+			BackgroundColor3 = theme.Danger,
+			Visible = false,
+			parent = parent,
+		})
+		UiKit.corner(dot, 100)
+		UiKit.aspect(dot, 1)
+		UiKit.stroke(dot, theme.UiLight, 2)
+		return dot
+	end
+
+	-- Phone-height screens: the rail lives in a pop-up opened by one Menu button; a full-screen
+	-- transparent catcher behind the pop-up closes it on a tap outside.
+	local compact = false
+	local popup = UiKit.frame({ Name = "MenuPopup", BackgroundColor3 = PANEL_BG, Visible = false, ZIndex = 3, parent = gui })
+	UiKit.corner(popup, 14)
+	UiKit.stroke(popup, INK, 3)
+	local catcher = Instance.new("TextButton")
+	catcher.Name = "MenuCatcher"
+	catcher.Text = ""
+	catcher.AutoButtonColor = false
+	catcher.BackgroundTransparency = 1
+	catcher.Size = UDim2.fromScale(1, 1)
+	catcher.ZIndex = 2
+	catcher.Visible = false
+	catcher.Parent = gui
+	local function setMenu(open: boolean)
+		menuOpen = open and compact
+		popup.Visible = menuOpen
+		catcher.Visible = menuOpen
+	end
+	catcher.Activated:Connect(function()
+		setMenu(false)
+	end)
+	local menu = UiKit.button({
+		text = S.menu,
+		color = PANEL_BG,
+		parent = gui,
+		onClick = function()
+			PanelController.sound("click")
+			setMenu(not menuOpen)
+		end,
+	})
+	menu.Name = "Menu"
+	menu.TextTransparency = 1
+	menu.ZIndex = 3
+	menu.Visible = false
+	menuButton = menu
+	UiKit.icon(S.menuIcon, { Name = "MenuIcon", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.7, 0.7), parent = menu })
+	local menuDot = redDot(menu)
+
 	local dots: { [string]: Frame } = {}
+	local passCount: Frame? = nil
 	for i, def in S.rail do
 		local b = UiKit.button({
 			text = def.text,
@@ -576,6 +638,7 @@ local function buildRail(gui: ScreenGui): (() -> ())
 			parent = rail,
 			onClick = function()
 				PanelController.sound("click")
+				setMenu(false)
 				if def.panel == "Pass" then
 					PassController.open()
 				else
@@ -652,6 +715,7 @@ local function buildRail(gui: ScreenGui): (() -> ())
 			UiKit.corner(count, 100)
 			UiKit.aspect(count, 1)
 			UiKit.stroke(count, theme.UiLight, 2)
+			passCount = count
 			local countL = UiKit.label({ Text = "", Size = UDim2.fromScale(0.8, 0.8), Position = UDim2.fromScale(0.1, 0.1), TextColor3 = Color3.new(1, 1, 1), parent = count })
 			local boostTag = UiKit.frame({ Name = "CatchUp", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(1.04, 0.5), Size = UDim2.fromScale(0.42, 0.62), BackgroundColor3 = theme.Success, Visible = false, parent = b })
 			UiKit.corner(boostTag, 8)
@@ -664,19 +728,7 @@ local function buildRail(gui: ScreenGui): (() -> ())
 			end)
 		end
 		if def.panel == "Daily" or def.panel == "Quests" then
-			local dot = UiKit.frame({
-				Name = "Dot",
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				Position = UDim2.fromScale(0.94, 0.08),
-				Size = UDim2.fromScale(0.2, 0.2),
-				BackgroundColor3 = theme.Danger,
-				Visible = false,
-				parent = b,
-			})
-			UiKit.corner(dot, 100)
-			UiKit.aspect(dot, 1)
-			UiKit.stroke(dot, theme.UiLight, 2)
-			dots[def.panel] = dot
+			dots[def.panel] = redDot(b)
 		end
 	end
 
@@ -696,14 +748,23 @@ local function buildRail(gui: ScreenGui): (() -> ())
 
 	local function layoutRail()
 		local L = UiKit.phoneLayout()
+		compact = L.compact
+		menu.Visible = L.compact
 		if L.compact then
+			local pad = L.gap * 2
+			menu.Position = UDim2.fromOffset(L.x, L.y)
+			menu.Size = UDim2.fromOffset(L.cell, L.cell)
+			popup.Position = UDim2.fromOffset(L.x, L.y + L.cell + L.gap)
+			popup.Size = UDim2.fromOffset(L.w + 2 * pad, L.h + 2 * pad)
+			rail.Parent = popup
 			rail.Size = UDim2.fromOffset(L.w, L.h)
-			rail.Position = UDim2.fromOffset(L.x, L.y)
+			rail.Position = UDim2.fromOffset(pad, pad)
 			grid.CellSize = UDim2.fromOffset(L.cell, L.cell)
 			grid.CellPadding = UDim2.fromOffset(L.gap, L.gap)
 			list.Parent = nil
 			grid.Parent = rail
 		else
+			rail.Parent = gui
 			rail.Size = UDim2.fromScale(0.13, 0.48)
 			rail.Position = UDim2.new(0.012, 0, 0.13, L.inset)
 			grid.Parent = nil
@@ -722,6 +783,7 @@ local function buildRail(gui: ScreenGui): (() -> ())
 			end
 		end
 		fitRailText()
+		setMenu(menuOpen)
 	end
 	UiKit.onLayoutChange(layoutRail)
 
@@ -742,6 +804,12 @@ local function buildRail(gui: ScreenGui): (() -> ())
 		if pass then
 			pass.Visible = PassController.isOpenSeason()
 		end
+		-- The Menu button shows a dot when any button inside the pop-up has one.
+		local any = passCount ~= nil and passCount.Visible and pass ~= nil and pass.Visible
+		for _, d in dots do
+			any = any or d.Visible
+		end
+		menuDot.Visible = any
 	end
 end
 
@@ -1080,7 +1148,12 @@ end
 local HudController = {}
 
 -- Rail button by panel name ("Upgrades", "Shop", ...); nil until the HUD is built.
+-- On phone-height screens with the menu closed this is the Menu button, so hints point at what can be tapped.
 function HudController.getRailButton(name: string): TextButton?
+	local menu = menuButton
+	if menu and menu.Visible and not menuOpen then
+		return menu
+	end
 	return railButtons[name]
 end
 

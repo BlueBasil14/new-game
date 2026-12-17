@@ -64,12 +64,13 @@ function Controller.start()
 	end});purchase.Visible=false
 	local gui=UiKit.screenGui("SkyChestShortcut",11)
 	local shortcut=UiKit.button({text="Sky Chest",color=UiKit.theme.Yellow,position=UDim2.fromScale(0.015,0.7),size=UDim2.fromScale(0.12,0.065),parent=gui,onClick=function() panel.show();refresh() end})
-	-- Sits under the HUD rail: below its grid on phone-height screens, shifted by the top bar elsewhere.
+	-- Sits under the HUD rail, shifted by the top bar; on phone-height screens it sits right of the HUD's Menu button.
 	UiKit.onLayoutChange(function()
 		local L=UiKit.phoneLayout()
 		if L.compact then
-			shortcut.Position=UDim2.fromOffset(L.x,L.y+L.h+L.gap)
-			shortcut.Size=UDim2.fromOffset(L.w,math.floor(L.cell*Config.PhoneHud.ChestHeight))
+			local h=math.floor(L.cell*Config.PhoneHud.ChestHeight)
+			shortcut.Position=UDim2.fromOffset(L.x+L.cell+L.gap,L.y+(L.cell-h)//2)
+			shortcut.Size=UDim2.fromOffset(L.w-L.cell-L.gap,h)
 		else
 			shortcut.Position=UDim2.new(0.015,0,0.7,L.inset)
 			shortcut.Size=UDim2.fromScale(0.12,0.065)

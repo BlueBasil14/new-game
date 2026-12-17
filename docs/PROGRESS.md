@@ -838,3 +838,12 @@ Owner asked for Christmas skins ("Blender is open").
 - TurfLoop Main now matches commit 6d112a1: spawn edge margin, the Christmas skins and trails, the Studio-only item hook. Checked in the loaded source: `jolly_holly` in Catalog, `SpawnEdgeMargin = 6`, `NewYear.Start` still 0.
 - Exported from a fresh `build_place` file (`--from`), not from `build/TurfLoop.rbxlx`.
 - One solo play: 9 bots plus the player, known noise only. Saved as **version 19**. Not published. The Winter Wonderland biome is not in it as a shop item (props still not uploaded).
+
+## 2026-12-17 Phone HUD: one Menu button instead of the 3x3 button grid
+- **What changed (phone-height screens only, height < `Config.PhoneHud.Height`):** the left 3x3 grid of menu buttons is gone. One Menu button (paper style, `core_inventory` icon) sits where the grid started, with the Sky Chest button beside it in the same row. Tapping Menu opens a cream pop-up with the same 8 buttons in the same 3x3 grid; tapping a button opens that menu and closes the pop-up; tapping Menu again or anywhere outside closes it. The Menu button shows a red dot when any button inside has one (Daily, Quests, Shop starter badge, Pass count).
+- `HudController.getRailButton` returns the Menu button while the pop-up is closed on phones, so the tutorial's "buy an upgrade" hand points at something visible.
+- Files: `HudController.luau`, `SkyChestController.luau` (phone position only). No Config change.
+- **Seen in Studio** (scratch builds, solo, 750x381 view): before/after screenshots `marketing/ui/mobile_menu_before_phone.png`, `mobile_menu_after_phone_closed.png`, `mobile_menu_after_phone_open.png`. Menu at 9,49 (40 px), Sky Chest beside it at 53,53, pop-up 144x144 at 9,93; the left side below the Menu row is now empty when closed. Output: known noise only.
+- **Desktop layout:** at this view the desktop branch was forced with a scratch-only `PhoneHud.Height = 300` in both the before and after builds: rail, all 8 button rects and Sky Chest rect are identical to the pixel (`mobile_menu_after_desktop_layout.png`). A real large-window screenshot was not taken (desktop control of Studio was not approved).
+- **Not checked:** tapping Menu / an entry / outside for real (MCP clicks do not reach game buttons; the open shot was made by setting the pop-up visible from a script), the tutorial hand on a phone, 844x390, a real phone.
+- Checks: 52 files compile, specs pass, xref 0, headless 19/19, build OK.
