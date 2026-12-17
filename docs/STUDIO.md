@@ -3,7 +3,7 @@
 Learned the hard way over the first sessions. Read before the first Studio call.
 
 ## Which place
-- **Current cloud place:** "TurfLoop Main", **placeId 80441552680451** (universe 10776297454). Published (v11, 2026-11-19); experience still Private. Latest saved version: 17 (2026-12-14).
+- **Current cloud place:** "TurfLoop Main", **placeId 80441552680451** (universe 10776297454). Published (v11, 2026-11-19); experience still Private. Latest saved version: 18 (2026-12-16).
 - An older place with the same name, placeId 122808046982168, holds an old build. Do not use it.
 - `build/TurfLoop.rbxlx` is the local build. It is committed and must match the tree.
 - "Studio Access to API Services" is off in the cloud place, so DataStores are rejected in Studio and the game uses its in-memory store. That is the owner's setting to change.
@@ -19,7 +19,7 @@ Localhost HTTP is blocked in Studio, so sync goes through Studio's own content f
 ```
 py tools/studio_export.py          # add --sounds only when the place has no SoundService.RBLXEssentials
 ```
-**It reads `build/TurfLoop.rbxlx` by default, which may be stale or another session's.** Build your own into your scratchpad and pass `--from <that file>` (2026-12-14: the default export lacked the Dec 13 toast fix and was caught only by checking the loaded source).
+**It reads `build/TurfLoop.rbxlx` by default, which may be stale or another session's.** Build your own into your scratchpad and pass `--from <that file>` (2026-12-14: the default export lacked the Dec 13 toast fix and was caught only by checking the loaded source). Pass a file straight from `build_place`, never one Studio has saved: Studio's save adds SharedStrings the export does not carry, and `GetObjects` then fails with `Unknown referenced shared string` (2026-12-16).
 Then in the cloud place, Edit mode, `execute_luau`:
 ```lua
 local objs = game:GetObjects("rbxasset://turfloop_sync.rbxmx")

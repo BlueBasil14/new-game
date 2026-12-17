@@ -813,3 +813,7 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
 - **Noticed, not changed:** after a Reset, the new character appears at the map centre (0, 103, 0) and falls toward the floor for the 3 s respawn delay before it is moved to its spawn. This was already there before tonight. A player could see a short drop in the middle of the map. Worth a look if a playtester mentions it.
 - Not checked: two players, a real phone.
 - Checks: 52 files compile, specs pass, xref 0, headless 19/19.
+
+## 2026-12-16 Cloud place re-synced: v18 (not published, nightly batch)
+- TurfLoop Main now matches commit 191232f (spawn edge margin). Checked in the loaded source: `SpawnEdgeMargin = 6` present, `NewYear.Start` still 0. One solo play: 9 bots plus the player, known noise only. Saved as **version 18**. Not published.
+- Trap: the first export came from a scratch file that Studio had re-saved, and `GetObjects` failed with `Unknown referenced shared string`. A fresh `build_place` file worked. Added to `docs/STUDIO.md`.
