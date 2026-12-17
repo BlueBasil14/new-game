@@ -78,5 +78,16 @@ for _, v in scan(3) do
 	assert(string.find(v, "wood_rock_c"), "strip prop " .. v)
 end
 
+-- every biome: fallbacks name real props and every prop has an asset slot in Config
+for skin, b in Biomes.bySkin do
+	local names = {}
+	for _, p in b.props do
+		names[p.name] = true
+		assert(Config.Biomes.Assets[p.name] ~= nil, skin .. ": no asset slot for " .. p.name)
+	end
+	for _, p in b.props do
+		assert(p.fallback == nil or names[p.fallback], skin .. ": bad fallback " .. tostring(p.fallback))
+	end
+end
 print("biomes ok")
 return nil

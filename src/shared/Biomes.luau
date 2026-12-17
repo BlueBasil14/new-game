@@ -32,6 +32,21 @@ Biomes.bySkin = {
 			{ name = "wood_rock_c", weight = 12, reach = 0 },
 		},
 	},
+	-- Christmas (2026-12-16). Kit: tools/blender/winter_kit.py.
+	biome_winter = {
+		seed = 23,
+		fill = 65,
+		props = {
+			{ name = "xmas_tree_big", weight = 14, reach = 2, fallback = "xmas_tree_small" },
+			{ name = "xmas_tree_small", weight = 14, reach = 1, fallback = "xmas_gift_a" },
+			{ name = "xmas_snowman", weight = 6, reach = 1, fallback = "xmas_snow_b" },
+			{ name = "xmas_candy_cane", weight = 8, reach = 1, fallback = "xmas_gift_a" },
+			{ name = "xmas_gift_stack", weight = 8, reach = 1, fallback = "xmas_gift_a" },
+			{ name = "xmas_snow_a", weight = 10, reach = 1, fallback = "xmas_snow_b" },
+			{ name = "xmas_gift_a", weight = 10, reach = 0 },
+			{ name = "xmas_snow_b", weight = 12, reach = 0 },
+		},
+	},
 } :: { [string]: Biome }
 
 -- Part key (after "<prop>__") -> colour and growth stage. Colours are applied in Roblox so the look
@@ -42,6 +57,10 @@ Biomes.parts = {
 	leaf_dark = { "#2F7A3B", 1 }, moss = { "#6BAA4A", 1 },
 	leaf = { "#4FA34A", 2 }, cap_red = { "#E2533F", 2 },
 	leaf_light = { "#7CC35A", 3 }, spot = { "#FFFFFF", 3 },
+	-- winter kit
+	snow = { "#F4F8FC", 0 }, pine = { "#1F6B3A", 1 }, ice = { "#BFE3F2", 1 }, gift_green = { "#1E8C4E", 1 },
+	candy_red = { "#E0262F", 1 }, gift_red = { "#D7263D", 2 }, ribbon_white = { "#FFFFFF", 2 },
+	carrot = { "#F28C28", 2 }, coal = { "#2B2B2B", 2 }, ribbon_gold = { "#FFC83D", 3 }, snow_cap = { "#F4F8FC", 3 },
 } :: { [string]: { any } }
 
 local byName: { [Biome]: { [string]: Prop } } = {}

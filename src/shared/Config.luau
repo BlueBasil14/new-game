@@ -347,6 +347,15 @@ Config.Biomes = {
 		wood_tree_pine = 85531218981816,
 		wood_tree_tall = 123632714300785,
 		wood_mushrooms = 109415043888671,
+		-- winter (Christmas) kit: 0 until uploaded
+		xmas_tree_big = 0,
+		xmas_tree_small = 0,
+		xmas_gift_a = 0,
+		xmas_gift_stack = 0,
+		xmas_candy_cane = 0,
+		xmas_snowman = 0,
+		xmas_snow_a = 0,
+		xmas_snow_b = 0,
 	} :: { [string]: number },
 }
 

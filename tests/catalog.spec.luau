@@ -24,11 +24,12 @@ end
 local expect = {
 	-- owner 2026-11-17: colours common, patterns rare, animated (effects) and 3D (biomes) legendary
 	-- + Turf Pass season 1 (source "pass"): 4 animated Legendary skins + 4 matching trails, 6 Rare skins, 2 trails
-	["skin:common"] = 8, ["skin:rare"] = 23 + 6 + 1, ["skin:legendary"] = 1 + 4, ["skin:crown"] = 4,
-	["trail:common"] = 2 + 1, ["trail:rare"] = 7 + 1 + 1, ["trail:legendary"] = 4,
+	["skin:common"] = 8, ["skin:rare"] = 23 + 6 + 1 + 4, ["skin:legendary"] = 1 + 4, ["skin:crown"] = 4,
+	["trail:common"] = 2 + 1, ["trail:rare"] = 7 + 1 + 1 + 2, ["trail:legendary"] = 4,
 	["effect:legendary"] = 4,
 	["skin:exclusive"] = 10 + 2 + 1, ["trail:exclusive"] = 3 + 1, -- skin +streak_month (T-RET-02, departs from GDD G3.6); + promo-code Retro Lab, Royal Carpet, Rush Hour (2026-11-22)
 	-- + New Year update (2026-12-12): Midnight Gold (skin rare), Firework Fuse (trail rare), Countdown (code skin)
+	-- + Christmas (2026-12-16): 4 rare skins, 2 rare trails
 }
 for k, v in expect do
 	eq(counts[k], v, "count " .. k)
@@ -37,8 +38,8 @@ for k, v in counts do
 	eq(expect[k], v, "unexpected bucket " .. k)
 end
 eq(#Catalog.ofType("effect"), 5, "effects incl default") -- sparkle + 4
-eq(#Catalog.ofType("trail"), 8 + 1 + 2 + 1, "trails") -- + Rush Hour (promo code)
-eq(#Catalog.ofType("skin"), 1 + 34 + 10 + 2, "skins") -- + Retro Lab, Royal Carpet (promo codes)
+eq(#Catalog.ofType("trail"), 8 + 1 + 2 + 1 + 2, "trails") -- + Rush Hour (promo code), + 2 Christmas
+eq(#Catalog.ofType("skin"), 1 + 34 + 10 + 2 + 4, "skins") -- + Retro Lab, Royal Carpet (promo codes), + 4 Christmas
 for _, item in Catalog.items do
 	if item.default ~= true and item.source == nil and item.crownsRequired == nil then
 		local want = if item.biome or item.type == "effect" then "legendary" elseif item.colorB == nil then "common" else "rare"

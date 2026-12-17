@@ -817,3 +817,10 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
 ## 2026-12-16 Cloud place re-synced: v18 (not published, nightly batch)
 - TurfLoop Main now matches commit 191232f (spawn edge margin). Checked in the loaded source: `SpawnEdgeMargin = 6` present, `NewYear.Start` still 0. One solo play: 9 bots plus the player, known noise only. Saved as **version 18**. Not published.
 - Trap: the first export came from a scratch file that Studio had re-saved, and `GetObjects` failed with `Unknown referenced shared string`. A fresh `build_place` file worked. Added to `docs/STUDIO.md`.
+
+## Lead session, 2026-12-16: Christmas skins + Winter Wonderland biome kit
+Owner asked for Christmas skins ("Blender is open").
+- **Shop items (live in code, in the shop from launch):** skins Jolly Holly, Candy Cane, Snowfall, Gingerbread (Rare); trails Tinsel, Candy Cane Trail (Rare). Catalog spec updated. *Passes headless checks; not seen in Studio yet.*
+- **Winter Wonderland 3D biome (Christmas version of Living Woodland):** 8 low-poly props built in Blender with `tools/blender/winter_kit.py` (big/small decorated pine with snow caps, gift box, gift stack, candy cane, snowman, two snow mounds; 56–584 tris each). Renders in `assets/biomes/winter/renders/`, FBX in `assets/biomes/winter/fbx/`, source `assets/biomes/winter/winter_kit.blend`. Placement and colours are in `Biomes.luau` (`biome_winter`), asset slots in `Config.Biomes.Assets` (all 0).
+- **Blocked:** the props are not uploaded. Studio refuses `assets/biomes/winter/fbx` until the owner adds it in Assistant Settings -> MCP Permissions (upload directories). The `biome_winter` shop item is deliberately NOT in the catalog yet, so nobody can buy a skin that grows nothing. After upload: fill the 8 ids, add `add("skin","legendary","biome_winter","Winter Wonderland","#CFE6F5",nil,"solid",{priceTier="biome",biome=true})`, bump the catalog spec, check it in Studio with the BiomeProps Debug hook.
+- New biomes spec check: every prop has an asset slot and every fallback names a real prop.

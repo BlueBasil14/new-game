@@ -171,6 +171,14 @@ add("skin", "rare", "midnight_gold", "Midnight Gold", "#FFC83D", "#1B2238", "sta
 add("trail", "rare", "firework_fuse", "Firework Fuse", "#FF4F8B", "#FFE14D", "stripes", NEW_YEAR)
 add("skin", "exclusive", "code_countdown", "Countdown", "#FFFFFF", "#7C5CFF", "hex", { source = "code", release = "newYear" })
 
+-- Christmas (owner request 2026-12-16): in the shop from launch.
+add("skin", "rare", "jolly_holly", "Jolly Holly", "#1E8C4E", "#D7263D", "dots")
+add("skin", "rare", "candy_cane", "Candy Cane", "#E0262F", "#FFFFFF", "stripes")
+add("skin", "rare", "snowfall", "Snowfall", "#CFE6F5", "#FFFFFF", "stars")
+add("skin", "rare", "gingerbread", "Gingerbread", "#B5651D", "#F4E1C1", "checker")
+add("trail", "rare", "trail_tinsel", "Tinsel", "#FFC83D", "#FFFFFF", "stars")
+add("trail", "rare", "trail_candy", "Candy Cane Trail", "#E0262F", "#FFFFFF", "stripes")
+
 -- Turf Pass season 1 "Neon Rush" (BattlePass.luau): earned on the pass, never sold. Hidden from the shop until
 -- the season opens (release "pass").
 local PASS = { source = "pass", release = "pass" }
