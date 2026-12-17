@@ -239,6 +239,16 @@ if game:GetService("RunService"):IsStudio() then
 	end)
 	grant.Parent = script
 
+	-- script.DebugGrantItem:Fire(player, "candy_cane") adds a catalog item, so new skins can be equipped in a test.
+	local grantItem = Instance.new("BindableEvent")
+	grantItem.Name = "DebugGrantItem"
+	grantItem.Event:Connect(function(player: any, itemId: any)
+		if typeof(player) == "Instance" and player:IsA("Player") then
+			ShopService.grantItem(player, itemId)
+		end
+	end)
+	grantItem.Parent = script
+
 	-- Staged scene for store thumbnails: script.DebugStage:Fire(minRadius, maxRadius) gives every live
 	-- runner a big turf blob around where it stands (cells). Defaults 10..20.
 	local stage = Instance.new("BindableEvent")

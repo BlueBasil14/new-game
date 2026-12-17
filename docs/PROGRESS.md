@@ -824,3 +824,12 @@ Owner asked for Christmas skins ("Blender is open").
 - **Winter Wonderland 3D biome (Christmas version of Living Woodland):** 8 low-poly props built in Blender with `tools/blender/winter_kit.py` (big/small decorated pine with snow caps, gift box, gift stack, candy cane, snowman, two snow mounds; 56–584 tris each). Renders in `assets/biomes/winter/renders/`, FBX in `assets/biomes/winter/fbx/`, source `assets/biomes/winter/winter_kit.blend`. Placement and colours are in `Biomes.luau` (`biome_winter`), asset slots in `Config.Biomes.Assets` (all 0).
 - **Blocked:** the props are not uploaded. Studio refuses `assets/biomes/winter/fbx` until the owner adds it in Assistant Settings -> MCP Permissions (upload directories). The `biome_winter` shop item is deliberately NOT in the catalog yet, so nobody can buy a skin that grows nothing. After upload: fill the 8 ids, add `add("skin","legendary","biome_winter","Winter Wonderland","#CFE6F5",nil,"solid",{priceTier="biome",biome=true})`, bump the catalog spec, check it in Studio with the BiomeProps Debug hook.
 - New biomes spec check: every prop has an asset slot and every fallback names a real prop.
+
+## 2026-12-17 Christmas skins and trails seen in Studio (nightly batch)
+- **Seen in Studio** (scratch build, solo, viewport read inside play as 750x381):
+  - Shop, Skins tab: Jolly Holly, Candy Cane, Snowfall and Gingerbread cards show their patterns and prices (Jolly Holly and Candy Cane carry the -20% tag: 9,600 coins; the other two 12K).
+  - Equipped Candy Cane + Candy Cane Trail, then Snowfall + Tinsel, and walked out with server `MoveTo`: turf and trails draw in the right colours. Snowfall (pale blue) is faint on the grey floor from the map camera but clearly its own patch.
+  - Not looked at: Jolly Holly, Gingerbread on the turf (same pattern code as older skins), a real phone.
+- **New Studio-only hook** `Server.Main.DebugGrantItem` (inside the existing `IsStudio()` block, never created live): granting items from `execute_luau` by requiring `ShopService` silently fails, because plugin code gets its own module copies. Noted in `docs/STUDIO.md`.
+- Output: known noise, plus `No asset content representation` for the **stars** pattern image (`Config.ShopArt.Patterns.stars`). `PreloadAsync` also reports Failure for dots, checker, hex and waves, yet those patterns visibly render in the shop. Same family as hand-off queue 7; cause still unknown, nothing a player sees.
+- Checks: 52 files compile, specs pass, xref 0, headless 19/19.
