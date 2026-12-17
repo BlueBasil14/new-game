@@ -14,6 +14,7 @@ Config.Arena = {
 	BaseWalkSpeed = 22,
 	StartPatch = 5, -- cells per side before upgrades
 	SpawnShield = 3, -- seconds before upgrades
+	SpawnEdgeMargin = 6, -- cells kept between a spawn's centre and the wall (else 'farthest from everyone' is always a corner)
 	RespawnDelay = 3,
 	LeaveNeutralDelay = 5,
 	KillerShare = 0.25, -- share of victim cells handed to the killer

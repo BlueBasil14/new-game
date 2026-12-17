@@ -112,6 +112,10 @@ do
 	local rb = assert(sim:runner(b))
 	local d2 = (ra.x - rb.x) ^ 2 + (ra.y - rb.y) ^ 2
 	assert(d2 >= 40 * 40, "second spawn far from the first: " .. d2)
+	local m = Config.Arena.SpawnEdgeMargin
+	for _, r in { ra, rb } do
+		assert(r.x >= m and r.y >= m and r.x <= 59 - m and r.y <= 59 - m, "spawn keeps off the wall: " .. r.x .. "," .. r.y)
+	end
 	local spawnEv = sim:drainEvents()[1] :: any
 	assert(spawnEv.kind == "spawn" and spawnEv.shieldUntil == 13)
 

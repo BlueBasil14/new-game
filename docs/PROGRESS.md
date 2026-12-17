@@ -800,3 +800,16 @@ Shared hype.py: corner brand tag from frame 0, live mini-match behind every end 
   - The runner is about 2x bigger than in icon_1/icon_2 (the weakness noted on 2026-12-13).
 - **Seen in Studio:** yes (the frames are Studio screenshots). Output: known noise only. Not uploaded.
 - The pop-ups covering the shop tabs (2026-12-14 note) were looked at and left alone: the shop fills almost the whole phone height, so there is no free spot to move them to, and they last about 2.5 s.
+
+## 2026-12-16 Solo death/respawn/wall pass; respawns kept off the wall (nightly batch, HANDOFF queue 1)
+- **Seen in Studio** (scratch build, solo, desktop size; the character was moved only with server `MoveTo`, never teleported):
+  - Walked out among the bots: cut a bot (kill reward 254 coins), closed a loop (capture 154 coins), then got cut by the bot "Snicy" (death screen data: 1 kill, 292 cells, no Second Chance offer). Auto-respawned after the delay.
+  - Pressed Reset (client sets Health to 0) after a respawn, and again while the new character was waiting out the 3 s respawn delay: one clean respawn each time, walk speed back to 44, no kick.
+  - Walked into the east wall, the north wall and the corner for 4 s each: stopped at about x/z 319.3 (the wall is at 320), positions smooth with no snap-back, no kick, walked home afterwards.
+  - Output: known noise only.
+- **Problem found and fixed:** every respawn and Reset in that session landed in the same far corner (310, 310), 2 cells from two walls, because the spawn picker takes the free spot farthest from everyone and that is always a corner. A new player then has only two directions to run, with the wall right behind them.
+  - Fix: `Config.Arena.SpawnEdgeMargin = 6` cells; the spawn picker (`ArenaSim` `chooseSpawn`) no longer considers spots closer than that to the wall. Spec line in `tests/arenasim.spec.luau`.
+  - **Seen in Studio** on a rebuilt scratch place: four Resets gave spawns at (-278, 186) and (-294, 294), 26 studs from the wall instead of 10. The tutorial loop guide still fits.
+- **Noticed, not changed:** after a Reset, the new character appears at the map centre (0, 103, 0) and falls toward the floor for the 3 s respawn delay before it is moved to its spawn. This was already there before tonight. A player could see a short drop in the middle of the map. Worth a look if a playtester mentions it.
+- Not checked: two players, a real phone.
+- Checks: 52 files compile, specs pass, xref 0, headless 19/19.

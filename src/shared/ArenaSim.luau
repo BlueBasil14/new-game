@@ -222,8 +222,9 @@ end
 local function chooseSpawn(self: ArenaSim, selfId: number, p: number): (number, number)
 	local size = self.size
 	local half = (p - 1) // 2
-	local lo = math.min(half, size - 1)
-	local hi = math.max(size - 1 - (p - 1 - half), lo)
+	local margin = Config.Arena.SpawnEdgeMargin or 0
+	local lo = math.min(math.max(half, margin), size - 1)
+	local hi = math.max(size - 1 - math.max(p - 1 - half, margin), lo)
 	local others = {}
 	for _, id in self.order do
 		local r = self.runnersById[id]
